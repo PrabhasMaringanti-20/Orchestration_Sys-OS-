@@ -1,8 +1,8 @@
 {
   "ledger_version": 1,
-  "render": "9c870d25e24740afa0f656a9df74f7ea",
+  "render": "8cd92854e2f34582b89d8d45c207ec07",
   "mode": "final",
-  "made_at": "2026-12-28T14:49:01+00:00",
+  "made_at": "2026-12-28T16:18:06+00:00",
   "title": "How fast did Namoona Masala grow?",
   "topic": "What 25% revenue growth shows and hides at a fictional spice company",
   "language": "en",
@@ -369,8 +369,8 @@
   "rights": [
     {
       "key": "storefront",
-      "asset_id": "f9dbee9228524af38f0d8527aebfeb5e",
-      "asset_sha": "974859fc5083451f9d19bf3c294be1cccdd1dcc6fc6af0c184ba6c37a10817be",
+      "asset_id": "bdcb10d5b70a446bbcb6deac207978a9",
+      "asset_sha": "fbf949da2005b8676a4cad8c0fa9666c2079ae4769e2c03a1fa5bd714c74dd10",
       "holder": "FRAME OS demo fixture",
       "licence": "CC0 1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -403,112 +403,112 @@
       "label": "Revenue: ₹80 crore (FY2024-25)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:rev_end",
       "label": "Revenue: ₹100 crore (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:outlets",
       "label": "New shops added: 1,200 (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:sachet",
       "label": "Price of the new trial sachet: ₹10 (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:margin_start",
       "label": "Operating margin: 12% (FY2024-25)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:margin_end",
       "label": "Operating margin: 10% (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:growth",
       "label": "Revenue growth: 25% (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:change",
       "label": "Revenue change: ₹20 crore (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "claim:counter_change",
       "label": "Operating margin change: 2 percentage points (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "script:hook",
       "label": "Script, hook (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "script:context",
       "label": "Script, context (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "script:chart",
       "label": "Script, chart",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "script:explanation",
       "label": "Script, explanation",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "script:counterpoint",
       "label": "Script, counterpoint (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "script:close",
       "label": "Script, close (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     },
     {
       "item": "rights:storefront",
       "label": "storefront.png: CC0 1.0",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T14:48:37+00:00"
+      "at": "2026-12-28T16:16:32+00:00"
     }
   ],
   "corrections": [],
@@ -546,19 +546,19 @@
     "external_calls": 0,
     "paid_calls": 0,
     "paid_cost_inr": 0,
-    "wall_seconds": 24.2,
-    "cpu_seconds": 75.5,
-    "distinct_frames_drawn": 284,
+    "wall_seconds": 94.8,
+    "cpu_seconds": 339.1,
+    "distinct_frames_drawn": 1800,
     "stages_built": 22,
     "stages_reused": 0,
     "seconds_by_stage": {
       "narration": 2.6,
       "captions": 0.0,
-      "visual": 35.7,
+      "visual": 174.5,
       "thumbnail": 0.2,
-      "mux": 1.9,
-      "quality check": 1.4
+      "mux": 2.1,
+      "quality check": 1.8
     },
-    "output_bytes": 5075354
+    "output_bytes": 10319206
   }
 }

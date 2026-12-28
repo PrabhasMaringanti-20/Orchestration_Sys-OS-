@@ -14,7 +14,7 @@ Colours, the two sales figures and the year names are variables at the top of ea
 
 ## Limits
 
-- These films are separate from the app. Its citation checks, approvals and export gate do not run on them.
+- These films were made outside the app, so its citation checks, approvals and export gate did not run on them. The app's own export now draws the One Shape look itself (`../storyboard_render.py`), with those checks.
 - The shop count and margin figures are written in the page text, so a correction must be made there too.
 - `city/` draws one tin per ₹10 crore, so sales figures must be multiples of 10.
 - The lettering has Latin letters and the rupee sign only.

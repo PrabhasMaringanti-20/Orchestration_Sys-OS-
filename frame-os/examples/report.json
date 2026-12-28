@@ -1,7 +1,7 @@
 {
   "blocked_before_approval": 16,
-  "project": "5e2af66f9e4243e8be4c767c6c1991c0",
-  "storyboard": "90d7a7a1d0c54d18989ad55d9de63a2e",
+  "project": "62b90807956d4e83b5fa1dcd9cd9b1cb",
+  "storyboard": "a32ecaf27d9649d9a98906f5f02004b7",
   "invalidated": {
     "hook": [
       "narration",
@@ -45,7 +45,7 @@
   ],
   "renders": [
     {
-      "id": "9c870d25e24740afa0f656a9df74f7ea",
+      "id": "8cd92854e2f34582b89d8d45c207ec07",
       "quality": {
         "target_seconds": 60.0,
         "seconds": {
@@ -72,204 +72,20 @@
         "external_calls": 0,
         "paid_calls": 0,
         "paid_cost_inr": 0,
-        "wall_seconds": 24.2,
-        "cpu_seconds": 75.5,
-        "distinct_frames_drawn": 284,
+        "wall_seconds": 94.8,
+        "cpu_seconds": 339.1,
+        "distinct_frames_drawn": 1800,
         "stages_built": 22,
         "stages_reused": 0,
         "seconds_by_stage": {
           "narration": 2.6,
           "captions": 0.0,
-          "visual": 35.7,
-          "thumbnail": 0.2,
-          "mux": 1.9,
-          "quality check": 1.4
-        },
-        "output_bytes": 5075354
-      },
-      "stages": [
-        {
-          "scene": "hook",
-          "stage": "narration",
-          "status": "built",
-          "seconds": 0.41
-        },
-        {
-          "scene": "hook",
-          "stage": "captions",
-          "status": "built",
-          "seconds": 0.01
-        },
-        {
-          "scene": "context",
-          "stage": "narration",
-          "status": "built",
-          "seconds": 0.47
-        },
-        {
-          "scene": "context",
-          "stage": "captions",
-          "status": "built",
-          "seconds": 0.0
-        },
-        {
-          "scene": "chart",
-          "stage": "narration",
-          "status": "built",
-          "seconds": 0.51
-        },
-        {
-          "scene": "chart",
-          "stage": "captions",
-          "status": "built",
-          "seconds": 0.0
-        },
-        {
-          "scene": "explanation",
-          "stage": "narration",
-          "status": "built",
-          "seconds": 0.39
-        },
-        {
-          "scene": "explanation",
-          "stage": "captions",
-          "status": "built",
-          "seconds": 0.0
-        },
-        {
-          "scene": "counterpoint",
-          "stage": "narration",
-          "status": "built",
-          "seconds": 0.37
-        },
-        {
-          "scene": "counterpoint",
-          "stage": "captions",
-          "status": "built",
-          "seconds": 0.0
-        },
-        {
-          "scene": "close",
-          "stage": "narration",
-          "status": "built",
-          "seconds": 0.42
-        },
-        {
-          "scene": "close",
-          "stage": "captions",
-          "status": "built",
-          "seconds": 0.0
-        },
-        {
-          "scene": "hook",
-          "stage": "visual",
-          "status": "built",
-          "seconds": 4.68,
-          "distinct_frames": 37
-        },
-        {
-          "scene": "context",
-          "stage": "visual",
-          "status": "built",
-          "seconds": 8.76,
-          "distinct_frames": 34
-        },
-        {
-          "scene": "chart",
-          "stage": "visual",
-          "status": "built",
-          "seconds": 6.58,
-          "distinct_frames": 63
-        },
-        {
-          "scene": "explanation",
-          "stage": "visual",
-          "status": "built",
-          "seconds": 4.91,
-          "distinct_frames": 38
-        },
-        {
-          "scene": "counterpoint",
-          "stage": "visual",
-          "status": "built",
-          "seconds": 6.35,
-          "distinct_frames": 74
-        },
-        {
-          "scene": "close",
-          "stage": "visual",
-          "status": "built",
-          "seconds": 4.41,
-          "distinct_frames": 38
-        },
-        {
-          "scene": "thumbnail A",
-          "stage": "thumbnail",
-          "status": "built",
-          "seconds": 0.12
-        },
-        {
-          "scene": "thumbnail B",
-          "stage": "thumbnail",
-          "status": "built",
-          "seconds": 0.1
-        },
-        {
-          "scene": "all",
-          "stage": "mux",
-          "status": "built",
-          "seconds": 1.89
-        },
-        {
-          "scene": "all",
-          "stage": "quality check",
-          "status": "built",
-          "seconds": 1.43
-        }
-      ]
-    },
-    {
-      "id": "05d669a99e6840ecaddbc8516ef74fce",
-      "quality": {
-        "target_seconds": 60.0,
-        "seconds": {
-          "container": 60.0,
-          "video": 60.0,
-          "audio": 60.0
-        },
-        "frames": 1800,
-        "target_frames": 1800,
-        "drift_in_frames": {
-          "container": 0.0,
-          "video": 0.0,
-          "audio": 0.0
-        },
-        "size": [
-          1080,
-          1920
-        ],
-        "within_one_frame": true,
-        "loudness_lufs": -16.2,
-        "peak_db": -4.8
-      },
-      "cost": {
-        "external_calls": 0,
-        "paid_calls": 0,
-        "paid_cost_inr": 0,
-        "wall_seconds": 14.4,
-        "cpu_seconds": 39.5,
-        "distinct_frames_drawn": 138,
-        "stages_built": 13,
-        "stages_reused": 9,
-        "seconds_by_stage": {
-          "narration": 1.3,
-          "captions": 0.0,
-          "visual": 17.0,
+          "visual": 174.5,
           "thumbnail": 0.2,
           "mux": 2.1,
-          "quality check": 1.5
+          "quality check": 1.8
         },
-        "output_bytes": 5073860
+        "output_bytes": 10319206
       },
       "stages": [
         {
@@ -282,7 +98,191 @@
           "scene": "hook",
           "stage": "captions",
           "status": "built",
+          "seconds": 0.01
+        },
+        {
+          "scene": "context",
+          "stage": "narration",
+          "status": "built",
+          "seconds": 0.49
+        },
+        {
+          "scene": "context",
+          "stage": "captions",
+          "status": "built",
           "seconds": 0.0
+        },
+        {
+          "scene": "chart",
+          "stage": "narration",
+          "status": "built",
+          "seconds": 0.57
+        },
+        {
+          "scene": "chart",
+          "stage": "captions",
+          "status": "built",
+          "seconds": 0.0
+        },
+        {
+          "scene": "explanation",
+          "stage": "narration",
+          "status": "built",
+          "seconds": 0.42
+        },
+        {
+          "scene": "explanation",
+          "stage": "captions",
+          "status": "built",
+          "seconds": 0.0
+        },
+        {
+          "scene": "counterpoint",
+          "stage": "narration",
+          "status": "built",
+          "seconds": 0.37
+        },
+        {
+          "scene": "counterpoint",
+          "stage": "captions",
+          "status": "built",
+          "seconds": 0.0
+        },
+        {
+          "scene": "close",
+          "stage": "narration",
+          "status": "built",
+          "seconds": 0.39
+        },
+        {
+          "scene": "close",
+          "stage": "captions",
+          "status": "built",
+          "seconds": 0.0
+        },
+        {
+          "scene": "hook",
+          "stage": "visual",
+          "status": "built",
+          "seconds": 19.73,
+          "distinct_frames": 210
+        },
+        {
+          "scene": "chart",
+          "stage": "visual",
+          "status": "built",
+          "seconds": 28.1,
+          "distinct_frames": 420
+        },
+        {
+          "scene": "context",
+          "stage": "visual",
+          "status": "built",
+          "seconds": 61.12,
+          "distinct_frames": 330
+        },
+        {
+          "scene": "explanation",
+          "stage": "visual",
+          "status": "built",
+          "seconds": 21.89,
+          "distinct_frames": 270
+        },
+        {
+          "scene": "counterpoint",
+          "stage": "visual",
+          "status": "built",
+          "seconds": 25.42,
+          "distinct_frames": 300
+        },
+        {
+          "scene": "close",
+          "stage": "visual",
+          "status": "built",
+          "seconds": 18.25,
+          "distinct_frames": 270
+        },
+        {
+          "scene": "thumbnail A",
+          "stage": "thumbnail",
+          "status": "built",
+          "seconds": 0.1
+        },
+        {
+          "scene": "thumbnail B",
+          "stage": "thumbnail",
+          "status": "built",
+          "seconds": 0.11
+        },
+        {
+          "scene": "all",
+          "stage": "mux",
+          "status": "built",
+          "seconds": 2.12
+        },
+        {
+          "scene": "all",
+          "stage": "quality check",
+          "status": "built",
+          "seconds": 1.79
+        }
+      ]
+    },
+    {
+      "id": "f312400c1f354866a61f3f19714c9e9b",
+      "quality": {
+        "target_seconds": 60.0,
+        "seconds": {
+          "container": 60.0,
+          "video": 60.0,
+          "audio": 60.0
+        },
+        "frames": 1800,
+        "target_frames": 1800,
+        "drift_in_frames": {
+          "container": 0.0,
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "size": [
+          1080,
+          1920
+        ],
+        "within_one_frame": true,
+        "loudness_lufs": -16.2,
+        "peak_db": -4.8
+      },
+      "cost": {
+        "external_calls": 0,
+        "paid_calls": 0,
+        "paid_cost_inr": 0,
+        "wall_seconds": 35.1,
+        "cpu_seconds": 121.4,
+        "distinct_frames_drawn": 900,
+        "stages_built": 13,
+        "stages_reused": 9,
+        "seconds_by_stage": {
+          "narration": 1.4,
+          "captions": 0.0,
+          "visual": 56.8,
+          "thumbnail": 0.2,
+          "mux": 1.9,
+          "quality check": 1.5
+        },
+        "output_bytes": 10375187
+      },
+      "stages": [
+        {
+          "scene": "hook",
+          "stage": "narration",
+          "status": "built",
+          "seconds": 0.45
+        },
+        {
+          "scene": "hook",
+          "stage": "captions",
+          "status": "built",
+          "seconds": 0.01
         },
         {
           "scene": "context",
@@ -300,7 +300,7 @@
           "scene": "chart",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.53
+          "seconds": 0.54
         },
         {
           "scene": "chart",
@@ -336,7 +336,7 @@
           "scene": "close",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.37
+          "seconds": 0.39
         },
         {
           "scene": "close",
@@ -366,46 +366,46 @@
           "scene": "hook",
           "stage": "visual",
           "status": "built",
-          "seconds": 5.14,
-          "distinct_frames": 37
+          "seconds": 16.07,
+          "distinct_frames": 210
         },
         {
           "scene": "chart",
           "stage": "visual",
           "status": "built",
-          "seconds": 7.8,
-          "distinct_frames": 63
+          "seconds": 26.65,
+          "distinct_frames": 420
         },
         {
           "scene": "close",
           "stage": "visual",
           "status": "built",
-          "seconds": 4.1,
-          "distinct_frames": 38
+          "seconds": 14.03,
+          "distinct_frames": 270
         },
         {
           "scene": "thumbnail A",
           "stage": "thumbnail",
           "status": "built",
-          "seconds": 0.13
+          "seconds": 0.12
         },
         {
           "scene": "thumbnail B",
           "stage": "thumbnail",
           "status": "built",
-          "seconds": 0.12
+          "seconds": 0.11
         },
         {
           "scene": "all",
           "stage": "mux",
           "status": "built",
-          "seconds": 2.15
+          "seconds": 1.85
         },
         {
           "scene": "all",
           "stage": "quality check",
           "status": "built",
-          "seconds": 1.47
+          "seconds": 1.49
         }
       ]
     }

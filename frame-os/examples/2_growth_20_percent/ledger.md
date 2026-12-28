@@ -2,7 +2,7 @@
 
 **Fictional example.** The company, figures and sources below are invented for testing.
 
-Render 05d669a9, made 2026-12-28T14:49:16+00:00.
+Render f312400c, made 2026-12-28T16:18:42+00:00.
 
 ## Claims
 
@@ -36,7 +36,7 @@ Render 05d669a9, made 2026-12-28T14:49:16+00:00.
 
 ## Visuals and voice
 
-- FRAME OS demo fixture: CC0 1.0. Original vector drawing made for this demo. Editable file: demo/storefront.svg. (sha256 974859fc5083)
+- FRAME OS demo fixture: CC0 1.0. Original vector drawing made for this demo. Editable file: demo/storefront.svg. (sha256 fbf949da2005)
 - Voice: synthetic
 - Anek fonts: SIL Open Font License 1.1
 - FFmpeg: LGPL/GPL, local program
@@ -45,7 +45,7 @@ Render 05d669a9, made 2026-12-28T14:49:16+00:00.
 
 ## Corrections
 
-- 2026-12-28T14:49:02+00:00 rev_end: 100 to 96. Company restated its revenue
+- 2026-12-28T16:18:07+00:00 rev_end: 100 to 96. Company restated its revenue
 
 ## Warnings
 

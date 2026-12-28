@@ -2,6 +2,17 @@
 
 A 60-second 9:16 explainer where every figure traces to a source, and correcting one fact rebuilds only the scenes that use it.
 
+## The look: One Shape
+
+One turmeric tile runs through the whole video on plain paper. It becomes the growth, the picture frame, the extra sales, one dot per shop and the margin, then the closing line. Each scene ends and starts with the tile in the same place, so a correction still rebuilds only the scenes that use it.
+
+- Whole counts from 10 to 2,000 are drawn as exactly that many dots. Larger counts are shown as figures.
+- Whole percentages from 0 to 100 are drawn on a grid of 100 dots. Others use bars.
+- An outline means an amount that was lost.
+- Your own pictures keep their colours. Calm, plain ones suit this look best.
+
+Old exports are kept, but the first export after this update redraws every scene. To get the earlier colourful look back, use `git checkout bcc4c89 -- frame-os/storyboard_render.py frame-os/demo frame-os/tests frame-os/examples` from the repository root.
+
 ## Set up
 
 Needs Python 3.11 or later and FFmpeg 5 or later.
@@ -37,13 +48,13 @@ Measured on a 4-core Linux container with FFmpeg 6.1. `examples/` holds these ex
 | Growth shown | 25%, FY2024-25 to FY2025-26 | 20%, FY2024-25 to FY2025-26 |
 | Frames after muxing | 1,800 of 1,800 | 1,800 of 1,800 |
 | Duration | 60.000 s | 60.000 s |
-| Render time | 24 s | 14 s |
+| Render time | 95 s | 35 s |
 | Stages built / reused | 22 / 0 | 13 / 9 |
 | External calls, paid calls | 0, 0 | 0, 0 |
 
 ## Verified
 
-- Tests: 58 new tests plus the original v0.1 smoke test pass on Python 3.11 and 3.13. Removing either citation check or breaking the growth formula makes tests fail.
+- Tests: 63 new tests plus the original v0.1 smoke test pass on Python 3.11, 3.13 and 3.14. Removing either citation check or breaking the growth formula makes tests fail.
 - The complete demo passes inside a network namespace where outside addresses are unreachable.
 - The editor was driven in Chromium: load, approve, correct, render, edit captions, compare channels. No console errors, no outside requests, no sideways scroll at 390 px.
 - Own recordings work end to end, using synthetic tones as stand-ins for a voice.
@@ -73,7 +84,7 @@ Measured on a 4-core Linux container with FFmpeg 6.1. `examples/` holds these ex
 
 ## Cost drivers
 
-Money: none by default. Time and CPU go to drawing distinct frames (about 280 for a full render) and H.264 encoding. Each export adds about 5 MB, plus a similar amount of cache. The optional YouTube reader costs 3 free quota units per channel.
+Money: none by default. Time and CPU go to drawing distinct frames (nearly all 1,800, because the picture keeps moving slowly) and H.264 encoding. Each export adds about 10 MB, plus a similar amount of cache. The optional YouTube reader costs 3 free quota units per channel.
 
 ## Optional YouTube metadata
 

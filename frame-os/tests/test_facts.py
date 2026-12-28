@@ -1,5 +1,5 @@
 """Facts, gates, approvals, imports and guards. No video is rendered here."""
-import unittest
+import re, unittest
 from support import *
 
 class Arithmetic(unittest.TestCase):
@@ -100,5 +100,47 @@ class ServerGuards(unittest.TestCase):
     def test_still_preview(self): b = Board(); r = client.get(b.base + '/scenes/chart/still.png'); self.assertTrue(r.content.startswith(b'\x89PNG'))
     @classmethod
     def tearDownClass(cls): assert not outside, outside
+
+class Look(unittest.TestCase):
+    """The One Shape look: exact dot counts, one tile handed from scene to scene, nothing outside the frame."""
+    def drawn(self, body=None):
+        import storyboard_render as R, storyboards
+        b = Board(body); s = storyboards.snapshot(b.pid, b.created['storyboard']['id']); plan = R.Plan(s, 'final', TMP / 'look'); out = {}
+        for e in plan.scenes:
+            spans = [[9 + 60 * i, 55 + 60 * i] for i in range(len(e['display']))]; out[e['role']] = dict(e['spec'], cues=R.build_cues(e, spans), reveals=[a for a, _ in spans])
+        return R, plan, out
+    def test_dots_match_the_figure(self):
+        R, _, s = self.drawn(); svg = R.scene_svg(s['explanation'], 50); self.assertEqual(svg.count('h.01'), 1200)
+        for n in (10, 37, 999, 1200, 2000): pts, _ = R.dot_grid(n, 930, 760, 490); self.assertEqual(len({(round(x, 2), round(y, 2)) for x, y in pts}), n); self.assertTrue(all(76 < x < 1004 and 640 < y < 1200 for x, y in pts))
+        final = R.scene_svg(s['counterpoint'], 200); self.assertEqual((final.count('h.01'), final.count('<circle')), (98, 2))     # 10 kept, 88 others, 2 lost
+    def test_each_scene_passes_the_tile_on(self):
+        R, _, s = self.drawn(); order = list(s)
+        for a, b in zip(order, order[1:]):
+            r = R.body(s[a], s[a]['frames'])[2]; self.assertIn(R.tile(R.REST), r, a); first = R.body(s[b], 0)[2]; self.assertIn(R.tile(R.REST), first, b)
+    def test_tile_never_jumps(self):
+        R, _, s = self.drawn(); real, seen = R.tile, []; R.tile = lambda r: seen.append(r) or real(r)
+        try:
+            for role, spec in s.items():
+                last = None
+                for f in range(spec['frames'] + 1):
+                    seen.clear(); R.body(spec, f); now = seen[-1] if len(seen) == 1 else None
+                    if last and now: self.assertLess(max(abs(a - b) for a, b in zip(now[:4], last[:4])), 180, (role, f))     # folding a full-width picture peaks near 175
+                    last = now
+        finally: R.tile = real
+        self.assertEqual(R.body(dict(s['context']), 10)[2].count('<rect'), 1); self.assertGreater(float(re.search(r'width="([\d.]+)', R.body(s['context'], 11)[2])[1]), 300)     # opens straight into the picture
+    def test_awkward_figures_draw_at_every_moment(self):
+        import xml.dom.minidom as X
+        def body(**kv):
+            f = fixture(asset_ids=[], rights=[]); [x.update(kv[x['key']]) for x in f['facts'] if x['key'] in kv]; return f
+        for b in (body(rev_end={'value': 64}, margin_end={'value': 15}), body(rev_start={'value': 0}, margin_start={'value': 12.5}), body(rev_end={'value': 80}, margin_end={'value': 12}), body(rev_start={'value': 0}, rev_end={'value': 0}, outlets={'value': 0}), body(rev_start={'value': -5}, margin_end={'value': -3}), body(margin_start={'unit': 'INR_crore', 'value': 9}, margin_end={'unit': 'INR_crore', 'value': 4})):
+            R, plan, s = self.drawn(b)
+            for spec in s.values():
+                for f in (*range(0, spec['frames'], 7), spec['frames'] - 1, spec['frames']):
+                    svg = R.scene_svg(spec, f); X.parseString(svg); self.assertNotRegex(svg, r'="-?nan|width="-|height="-|r="-')
+            for v in 'AB': X.parseString(R.thumb_svg(plan.thumb, v))
+    def test_long_name_is_not_cut(self):
+        R, plan, _ = self.drawn(fixture(subject='Sri Venkateswara Namoona Masala Pvt Ltd'))
+        for v in 'AB': self.assertIn('Ltd', R.thumb_svg(plan.thumb, v))
+        self.assertIn('grew', R.thumb_svg(plan.thumb, 'B'))
 
 if __name__ == '__main__': unittest.main()
