@@ -305,7 +305,9 @@ class Plan:
             self.scenes.append(e); offset += s['frames']
         self.thumb = self.thumb_spec()
         self.thumb_keys = {v: digest([CODE, 'thumbnail', v, self.thumb]) for v in 'AB'}
-        self.final_key = digest([self.mode, [(e['narration_key'], e['visual_key']) for e in self.scenes]])
+        m = snap.get('music'); self.music = m and snap['assets'].get(m['asset_id']); self.music_level = m['level'] if m else None
+        self.music_key = digest([CODE, 'music', self.music['sha'], self.music_level, self.total]) if self.music else None
+        self.final_key = digest([self.mode, [(e['narration_key'], e['visual_key']) for e in self.scenes], self.music_key])
 
     def badge(self):
         sb = self.snap['storyboard']; parts = ['DRAFT'] if self.mode == 'draft' else []
@@ -358,7 +360,7 @@ class Plan:
 
     def keys(self):
         out = {e['role']: {'narration': e['narration_key'], 'captions': e['captions_key'], 'visual': e['visual_key']} for e in self.scenes}
-        out['thumbnails'] = dict(self.thumb_keys); return out
+        out['thumbnails'] = dict(self.thumb_keys); out['music'] = {'music': self.music_key}; return out
 
     def status(self):
         def exists(stage, key, ext): return 'ready' if self.path(stage, key, ext).is_file() else 'needs render'
@@ -407,6 +409,24 @@ def build_narration(plan, e, tmp: Path):
         ff('-f', 'lavfi', '-i', f'anullsrc=r={RATE}:cl=stereo', '-af', f'atrim=end_sample={n * SPF}', *tail); info['timing'] = 'estimated, silent placeholder'
     if int(ffprobe(out)['streams'][0]['duration_ts']) != n * SPF: raise RuntimeError(f"Narration for '{e['role']}' is not sample-exact")
     info['spans'] = spans; return out, info
+
+
+# ---- music ----------------------------------------------------------------------------------
+MUSIC_LUFS = {'quiet': -24, 'medium': -19}     # in the pauses; narration is -16 and pushes the music lower while it speaks
+DUCK = 'sidechaincompress=threshold=0.02:ratio=4:attack=60:release=700'
+
+def loudness(*source):
+    log = run(['ffmpeg', '-hide_banner', '-nostdin', *source, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']); tail = log[log.rfind('Summary:'):]
+    def pick(p): m = re.search(p, tail); return float(m[1]) if m else -99.
+    return pick(r'I:\s+(-?[\d.]+) LUFS'), pick(r'Peak:\s+(-?[\d.]+) dBFS')
+
+def build_music(plan, tmp: Path):
+    """One levelled bed for the whole video. A short track repeats; gain is constant, so the music keeps its own dynamics."""
+    seconds = plan.total / FPS; source = ['-stream_loop', -1, '-protocol_whitelist', 'file', '-i', plan.music['path'], '-t', seconds]; level, peak = loudness(*source)
+    if level < -60: raise RuntimeError(f"'{plan.music['name']}' is silent. Choose other music.")
+    gain = min(MUSIC_LUFS[plan.music_level] - level, -9 - peak); out = tmp / 'music.wav'
+    ff(*source, '-vn', '-af', f'volume={gain:.2f}dB,aresample={RATE},aformat=sample_fmts=s16:channel_layouts=stereo,afade=t=in:d=0.4,afade=t=out:st={max(0, seconds - 2.5):.3f}:d=2.5,apad,atrim=end_sample={plan.total * SPF}', '-c:a', 'pcm_s16le', '-fflags', '+bitexact', out)
+    return out, {'gain_db': round(gain, 2)}
 
 
 # ---- captions -------------------------------------------------------------------------------
@@ -523,14 +543,21 @@ def render(snap, mode, root: Path, out: Path, on_stage=lambda s: None):
         t = clock(); png = plan.path('thumbnail', key, '.png'); hit = plan.cached('thumbnail', key, '.png'); svg = thumb_svg(plan.thumb, v)
         if not hit: made = work / f'{v}.svg'; made.write_text(svg, 'utf-8'); rasterise([(str(made), str(work / f'{v}.png'))], W, work); plan.store('thumbnail', key, '.png', work / f'{v}.png')
         note(f'thumbnail {v}', 'thumbnail', 'cache' if hit else 'built', t); thumbs[v] = (png, svg)
+    bed = None
+    if plan.music:
+        on_stage('Music'); t = clock(); bed = plan.path('music', plan.music_key, '.wav'); hit = plan.cached('music', plan.music_key, '.wav')
+        if not hit: plan.store('music', plan.music_key, '.wav', *build_music(plan, work))
+        note('all', 'music', 'cache' if hit else 'built', t)
     on_stage('Joining and checking duration'); t = clock(); files = {}
     def listing(name, field): (work / name).write_text('ffconcat version 1.0\n' + '\n'.join(f"file '{e[field].as_posix()}'" for e in plan.scenes), 'utf-8'); return work / name
     video = out / 'video.mp4'; label = 'Fictional example. ' if snap['storyboard']['fictional'] else ''
-    ff('-f', 'concat', '-safe', 0, '-i', listing('v.txt', 'mp4'), '-f', 'concat', '-safe', 0, '-i', listing('a.txt', 'wav'), '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+    voice = ['-f', 'concat', '-safe', 0, '-i', listing('a.txt', 'wav')]; sound = ['-map', '1:a:0']
+    if any(e['voice'] != 'silent' for e in plan.scenes) and loudness(*voice)[1] < -60: raise RuntimeError('Audio check failed: narration is silent')     # checked before music can hide it
+    if bed: sound = ['-i', bed, '-filter_complex', f'[1:a]asplit[v][key];[2:a][key]{DUCK}[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]']
+    ff('-f', 'concat', '-safe', 0, '-i', listing('v.txt', 'mp4'), *voice, *sound, '-map', '0:v:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
        '-metadata', f"title={snap['storyboard']['title']}", '-metadata', f'comment={label}{"Draft, not approved." if mode == "draft" else "Facts and rights approved in FRAME OS."}', '-movflags', '+faststart', video)
     note('all', 'mux', 'built', t); t = clock(); qc = measure_output(video, plan.total, plan.size); note('all', 'quality check', 'built', t)
     if not qc['within_one_frame']: raise RuntimeError(f"Duration check failed after muxing: {qc}")
-    if qc['peak_db'] < -60 and any(e['voice'] != 'silent' for e in plan.scenes): raise RuntimeError('Audio check failed: narration is silent')
     files['video.mp4'] = 'video'; (out / 'captions.srt').write_text(to_srt(plan.scenes), 'utf-8'); files['captions.srt'] = 'subtitle'
     (out / 'timing.csv').write_text(timing_csv(plan), 'utf-8-sig'); files['timing.csv'] = 'document'
     for v, (png, svg) in thumbs.items():
@@ -539,13 +566,11 @@ def render(snap, mode, root: Path, out: Path, on_stage=lambda s: None):
 
 def measure_output(path, frames, size):
     with ThreadPoolExecutor(1) as pool:
-        heard = pool.submit(run, ['ffmpeg', '-hide_banner', '-nostdin', '-i', path, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']); info = ffprobe(path, '-threads', '0', '-count_frames'); loud = heard.result()
+        heard = pool.submit(loudness, '-i', path); info = ffprobe(path, '-threads', '0', '-count_frames'); lufs, peak = heard.result()
     v = next(s for s in info['streams'] if s['codec_type'] == 'video'); a = next(s for s in info['streams'] if s['codec_type'] == 'audio'); target = frames / FPS
-    tail = loud[loud.rfind('Summary:'):]
-    def pick(p): m = re.search(p, tail); return float(m[1]) if m else -99.
     times = {'container': float(info['format']['duration']), 'video': float(v['duration']), 'audio': float(a['duration'])}; drift = {k: round((x - target) * FPS, 3) for k, x in times.items()}
     return {'target_seconds': target, 'seconds': times, 'frames': int(v['nb_read_frames']), 'target_frames': frames, 'drift_in_frames': drift, 'size': [v['width'], v['height']],
-            'within_one_frame': int(v['nb_read_frames']) == frames and max(map(abs, drift.values())) <= 1 and [v['width'], v['height']] == list(size), 'loudness_lufs': pick(r'I:\s+(-?[\d.]+) LUFS'), 'peak_db': pick(r'Peak:\s+(-?[\d.]+) dBFS')}
+            'within_one_frame': int(v['nb_read_frames']) == frames and max(map(abs, drift.values())) <= 1 and [v['width'], v['height']] == list(size), 'loudness_lufs': lufs, 'peak_db': peak}
 
 def cell(x):
     x = str(x); return "'" + x if x[:1] in '=+-@\t\r' + MINUS else x     # spreadsheet formula guard

@@ -14,6 +14,8 @@ All routes are served on `127.0.0.1:8765` behind the existing Host and Origin gu
 | `POST {b}/scenes/{role}/narration` | Multipart: `file`, `speaker`, `consent=true` |
 | `GET {b}/scenes/{role}/still.png` | Settled preview frame |
 | `PUT {b}/rights/{key}` | Record rights for an asset |
+| `PUT {b}/music` | `track` (`calm-tech`, `gentle-story`, `focus-minimal`) or `asset_id` of imported audio, and `level` (`quiet`, `medium`). Send neither for no music |
+| `GET /api/music/{track}` | Listen to a bundled track |
 | `POST {b}/approvals` | `scope`, `approver`, `items: [{id, hash}]`, copied from `approvals` in `GET {b}` |
 | `GET`, `PUT`, `DELETE {b}/captions` | Read, edit or reset the SRT |
 | `POST {b}/renders` | `{"mode": "draft"}` or `{"mode": "final"}`. Returns 202, or 409 with every blocking issue |
@@ -45,7 +47,7 @@ The check runs when you ask and again when the queued job starts.
 
 ## Tables
 
-`storyboards`, `sources`, `claims`, `scenes`, `rights`, `approvals`, `render_attempts`, `storyboard_events`, `channel_comparisons` and `external_calls` are added next to the v0.1 tables, which are unchanged. Files live in `data/<project>/storyboards/<id>/cache` and `.../renders/<attempt>`. Each render gets a new folder; earlier exports are kept.
+`storyboards`, `sources`, `claims`, `scenes`, `rights`, `approvals`, `render_attempts`, `storyboard_music`, `storyboard_events`, `channel_comparisons` and `external_calls` are added next to the v0.1 tables, which are unchanged. Files live in `data/<project>/storyboards/<id>/cache` and `.../renders/<attempt>`. Each render gets a new folder; earlier exports are kept.
 
 ## Channel export
 

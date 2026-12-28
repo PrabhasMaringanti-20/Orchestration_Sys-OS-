@@ -2,7 +2,7 @@
 
 **Fictional example.** The company, figures and sources below are invented for testing.
 
-Render f312400c, made 2026-12-28T16:18:42+00:00.
+Render 7a6746d7, made 2026-12-28T16:32:13+00:00.
 
 ## Claims
 
@@ -34,10 +34,12 @@ Render f312400c, made 2026-12-28T16:18:42+00:00.
 - 00:00:51,300 close: So the headline is 20% revenue growth in one year. (fact: growth)
 - 00:00:55,533 close: Check the sources before you share it. (transition)
 
-## Visuals and voice
+## Visuals, voice and music
 
+- Huashu (author of huashu-motion): Free for any use, rights waived by the author. AI-generated instrumental, shortened. Licence text: music/LICENSE.md. The author gives no promise that a platform will not flag it. (sha256 1611f5f94efa)
 - FRAME OS demo fixture: CC0 1.0. Original vector drawing made for this demo. Editable file: demo/storefront.svg. (sha256 fbf949da2005)
 - Voice: synthetic
+- Music: Music, Calm tech.mp3, quiet
 - Anek fonts: SIL Open Font License 1.1
 - FFmpeg: LGPL/GPL, local program
 - resvg: Apache-2.0 or MIT
@@ -45,7 +47,7 @@ Render f312400c, made 2026-12-28T16:18:42+00:00.
 
 ## Corrections
 
-- 2026-12-28T16:18:07+00:00 rev_end: 100 to 96. Company restated its revenue
+- 2026-12-28T16:31:35+00:00 rev_end: 100 to 96. Company restated its revenue
 
 ## Warnings
 
@@ -53,7 +55,7 @@ Render f312400c, made 2026-12-28T16:18:42+00:00.
 
 ## Approvals
 
-16 of 16 items approved by Demo reviewer.
+17 of 17 items approved by Demo reviewer.
 
 ## Checks
 

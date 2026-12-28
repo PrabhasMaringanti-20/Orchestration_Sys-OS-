@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 from fastapi import APIRouter, File, Form, HTTPException, Response, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 import storyboard_render as R
 import youtube_metadata as Y
@@ -22,6 +23,9 @@ core = None                       # the app module, set by install()
 router = APIRouter()
 RESERVED = {'growth', 'change', 'counter_change'}
 TARGET_SECONDS = 60
+MUSIC_DIR = Path(__file__).resolve().parent / 'music'
+MUSIC = {'calm-tech': 'Calm tech', 'gentle-story': 'Gentle story', 'focus-minimal': 'Quiet focus'}     # bundled, see music/LICENSE.md
+Track = Literal['calm-tech', 'gentle-story', 'focus-minimal']
 Key = Annotated[str, StringConstraints(pattern=r'^[a-z][a-z0-9_]{0,39}$')]
 Text = lambda n, least=0: Annotated[str, StringConstraints(strip_whitespace=True, min_length=least, max_length=n)]
 Role = Literal['hook', 'context', 'chart', 'explanation', 'counterpoint', 'close']
@@ -72,6 +76,7 @@ class StoryboardIn(Strict):
     fictional: bool = False; allow_synthetic_voice: bool = False; script_adapter: Text(40, 1) = 'mock'
     sources: list[SourceIn] = Field(default_factory=list, max_length=20); facts: list[FactIn] = Field(min_length=2, max_length=30)
     rights: list[RightIn] = Field(default_factory=list, max_length=30); asset_ids: list[Text(64, 1)] = Field(default_factory=list, max_length=6)
+    music: Track | None = None
     @model_validator(mode='after')
     def coherent(self):
         for name, items in (('source', self.sources), ('fact', self.facts), ('rights', self.rights)):
@@ -98,6 +103,12 @@ class ScenePatch(Strict):
 class StoryboardPatch(Strict): title: Text(120, 1) | None = None; allow_synthetic_voice: bool | None = None; fictional: bool | None = None
 class ApprovalItem(Strict): id: Text(120, 1); hash: Text(64, 1)
 class ApprovalIn(Strict): scope: Literal['facts', 'rights']; approver: Text(80, 1); items: list[ApprovalItem] = Field(min_length=1, max_length=80)
+class MusicIn(Strict):
+    track: Track | None = None; asset_id: Text(64, 1) | None = None; level: Literal['quiet', 'medium'] = 'quiet'
+    @model_validator(mode='after')
+    def one_source(self):
+        if self.track and self.asset_id: raise ValueError('Choose a bundled track or your own audio, not both')
+        return self
 class CaptionsIn(Strict): srt: Annotated[str, StringConstraints(max_length=40000)]
 class RenderIn(Strict): mode: Literal['draft', 'final'] = 'draft'
 
@@ -111,6 +122,7 @@ CREATE TABLE IF NOT EXISTS scenes(id TEXT PRIMARY KEY,storyboard TEXT NOT NULL,p
 CREATE TABLE IF NOT EXISTS rights(id TEXT PRIMARY KEY,storyboard TEXT NOT NULL,key TEXT NOT NULL,asset_id TEXT NOT NULL,asset_sha TEXT NOT NULL,holder TEXT NOT NULL,licence TEXT NOT NULL,licence_url TEXT NOT NULL,evidence TEXT NOT NULL,attribution TEXT NOT NULL,allows_commercial INTEGER NOT NULL,allows_derivatives INTEGER NOT NULL,expires TEXT,created REAL NOT NULL,UNIQUE(storyboard,key));
 CREATE TABLE IF NOT EXISTS approvals(id TEXT PRIMARY KEY,storyboard TEXT NOT NULL,scope TEXT NOT NULL,item TEXT NOT NULL,hash TEXT NOT NULL,approver TEXT NOT NULL,at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS render_attempts(id TEXT PRIMARY KEY,storyboard TEXT NOT NULL,job TEXT,mode TEXT NOT NULL,status TEXT NOT NULL,inputs_hash TEXT,stages TEXT,quality TEXT,cost TEXT,outputs TEXT,issues TEXT,error TEXT,created REAL NOT NULL,finished REAL);
+CREATE TABLE IF NOT EXISTS storyboard_music(storyboard TEXT PRIMARY KEY,asset_id TEXT NOT NULL,track TEXT,level TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS storyboard_events(id INTEGER PRIMARY KEY AUTOINCREMENT,storyboard TEXT NOT NULL,kind TEXT NOT NULL,detail TEXT NOT NULL,at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS channel_comparisons(id TEXT PRIMARY KEY,project TEXT NOT NULL,result TEXT NOT NULL,created REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS external_calls(id INTEGER PRIMARY KEY AUTOINCREMENT,service TEXT NOT NULL,endpoint TEXT NOT NULL,quota_units INTEGER NOT NULL,paid INTEGER NOT NULL,status TEXT NOT NULL,at REAL NOT NULL);
@@ -145,7 +157,8 @@ def snapshot(pid, sid) -> dict:
         s = {'storyboard': sb, 'sources': q('SELECT * FROM sources WHERE storyboard=? ORDER BY created,key', sid), 'claims': q('SELECT * FROM claims WHERE storyboard=? ORDER BY position', sid),
              'scenes': q('SELECT * FROM scenes WHERE storyboard=? ORDER BY position', sid), 'rights': q('SELECT * FROM rights WHERE storyboard=? ORDER BY created,key', sid),
              'approvals': q('SELECT * FROM approvals WHERE storyboard=? ORDER BY at', sid), 'events': q('SELECT kind,detail,at FROM storyboard_events WHERE storyboard=? ORDER BY id', sid)}
-        used = {x for r in s['scenes'] for x in (r['asset_id'], r['narration_asset']) if x} | {r['asset_id'] for r in s['rights']}
+        s['music'] = next(iter(q('SELECT asset_id,track,level FROM storyboard_music WHERE storyboard=?', sid)), None)
+        used = {x for r in s['scenes'] for x in (r['asset_id'], r['narration_asset']) if x} | {r['asset_id'] for r in s['rights']} | ({s['music']['asset_id']} if s['music'] else set())
         s['assets'] = {a['id']: a for a in q('SELECT * FROM assets WHERE project=?', pid) if a['id'] in used}
     for a in s['assets'].values(): a['sha'] = sha_of(a['path'])
     for r in s['scenes']: r['sentences'], r['visual'], r['caption_override'] = json.loads(r['sentences']), json.loads(r['visual']), json.loads(r['caption_override'] or 'null')
@@ -219,7 +232,7 @@ def check(s, plan) -> list[dict]:
     if a['number'] < 0 or b['number'] < 0: add('negative_bar', 'chart', 'The comparison chart cannot draw negative values.')
     total = sum(r['frames'] for r in s['scenes'])
     if total != sb['target_frames']: add('wrong_duration', 'timeline', f"Scenes add up to {total / R.FPS:.2f} s, not {sb['target_frames'] / R.FPS:.0f} s.")
-    needed = [(r['asset_id'], r['role']) for r in s['scenes'] if r['asset_id']] + [(e['recording']['id'], e['role']) for e in plan.scenes if e['recording']]
+    needed = [(r['asset_id'], r['role']) for r in s['scenes'] if r['asset_id']] + [(e['recording']['id'], e['role']) for e in plan.scenes if e['recording']] + ([(s['music']['asset_id'], 'music')] if s['music'] else [])
     for aid, role in needed:
         r, asset_row = next((x for x in s['rights'] if x['asset_id'] == aid), None), s['assets'].get(aid); name = asset_row['name'] if asset_row else 'Missing asset'
         if not r: add('rights_missing', role, f"No rights record for '{name}'."); continue
@@ -261,7 +274,7 @@ def view(pid, sid) -> dict:
         if a['status'] == 'done': a['up_to_date'] = a['inputs_hash'] == (plan if a['mode'] == 'final' else R.Plan(s, 'draft', folder(pid, sid))).final_key
     return {'storyboard': dict(s['storyboard'], fictional=bool(s['storyboard']['fictional']), allow_synthetic_voice=bool(s['storyboard']['allow_synthetic_voice'])), 'claims': claims,
             'sources': [{**{k: x[k] for k in ('key', 'title', 'publisher', 'url', 'published', 'accessed', 'excerpt')}, 'primary': bool(x['is_primary']), 'untrusted': True, 'instruction_like': instruction_like(x['excerpt'])} for x in s['sources']],
-            'scenes': scenes, 'rights': [{k: v for k, v in r.items() if k not in ('id', 'storyboard')} for r in s['rights']], 'approvals': approval_items(s), 'issues': issues, 'final_allowed': not any(i['level'] == 'block' for i in issues),
+            'scenes': scenes, 'music': s['music'], 'music_tracks': [{'id': k, 'name': v} for k, v in MUSIC.items()], 'rights': [{k: v for k, v in r.items() if k not in ('id', 'storyboard')} for r in s['rights']], 'approvals': approval_items(s), 'issues': issues, 'final_allowed': not any(i['level'] == 'block' for i in issues),
             'thumbnails': status['thumbnails'], 'attempts': attempts, 'history': s['events'], 'limits': limits(s, plan)}
 
 def limits(s, plan):
@@ -276,13 +289,28 @@ def edit_result(pid, sid, before: R.Plan) -> dict:
     """What an edit invalidated, computed by comparing cache keys before and after."""
     now = view(pid, sid); after = R.Plan(snapshot(pid, sid), 'final', folder(pid, sid)); old, new = before.keys(), after.keys()
     now['invalidated'] = {k: [stage for stage in new[k] if old.get(k, {}).get(stage) != new[k][stage]] for k in new}; now['invalidated'] = {k: v for k, v in now['invalidated'].items() if v}
-    now['kept'] = [k for k in new if k not in now['invalidated']]; now['calculated'] = {k: {'before': before.book.items[k]['display'], 'after': c['display']} for k, c in after.book.items.items() if k in before.book.items and c['op'] and before.book.items[k]['display'] != c['display']}
+    now['kept'] = [k for k in new if k not in now['invalidated'] and any(new[k].values())]; now['calculated'] = {k: {'before': before.book.items[k]['display'], 'after': c['display']} for k, c in after.book.items.items() if k in before.book.items and c['op'] and before.book.items[k]['display'] != c['display']}
     return now
 
 def plan_now(pid, sid): return R.Plan(snapshot(pid, sid), 'final', folder(pid, sid))
 def store_source(c, sid, x: SourceIn, now): insert(c, 'sources', id=nid(), storyboard=sid, key=x.key, title=x.title, publisher=x.publisher, url=x.url, published=x.published and x.published.isoformat(), accessed=x.accessed and x.accessed.isoformat(), is_primary=int(x.primary), excerpt=x.excerpt, created=now)
 def store_right(c, pid, sid, x: RightIn, now):
     a = core.asset(pid, x.asset_id); d = x.model_dump(mode='json'); d.update(allows_commercial=int(x.allows_commercial), allows_derivatives=int(x.allows_derivatives)); insert(c, 'rights', id=nid(), storyboard=sid, asset_sha=sha_of(a['path']), created=now, **d)
+def store_music(c, pid, sid, track, aid, level, now):
+    """Point the storyboard at a track. A bundled one brings its own rights record; it still needs approval."""
+    old = c.execute('SELECT asset_id FROM storyboard_music WHERE storyboard=?', (sid,)).fetchone(); c.execute('DELETE FROM storyboard_music WHERE storyboard=?', (sid,))
+    if old and old['asset_id'] != aid: c.execute('DELETE FROM rights WHERE storyboard=? AND asset_id=?', (sid, old['asset_id']))
+    if not aid: return
+    insert(c, 'storyboard_music', storyboard=sid, asset_id=aid, track=track, level=level)
+    if track and not c.execute('SELECT 1 FROM rights WHERE storyboard=? AND asset_id=?', (sid, aid)).fetchone():
+        c.execute("DELETE FROM rights WHERE storyboard=? AND key='music'", (sid,))
+        store_right(c, pid, sid, RightIn(key='music', asset_id=aid, holder='Huashu (author of huashu-motion)', licence='Free for any use, rights waived by the author', licence_url='https://github.com/alchaincyf/huashu-motion', evidence='AI-generated instrumental, shortened. Licence text: music/LICENSE.md. The author gives no promise that a platform will not flag it.', allows_commercial=True, allows_derivatives=True), now)
+def bundled_music(pid, track):
+    """The project's own copy of a bundled track, made once."""
+    source = MUSIC_DIR / f'{track}.mp3'; name = f'Music, {MUSIC[track]}.mp3'
+    for a in core.rows('SELECT * FROM assets WHERE project=? AND name=?', (pid, name)):
+        if sha_of(a['path']) == sha_of(source): return a['id']
+    path = core.DATA / pid / 'uploads' / (nid() + '.mp3'); path.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, path); return core.add_asset(pid, path, name, 'audio')
 def visual_asset(pid, aid):
     a = core.asset(pid, aid)
     if a['kind'] != 'image': raise HTTPException(400, 'Scene visuals must be imported images')
@@ -305,7 +333,7 @@ def create_storyboard(pid: str, body: StoryboardIn):
     facts = [dict(key=f.key, label=f.label, value=None if f.value is None else format(f.value, 'f'), unit=f.unit, period_label=f.period and f.period.label, period_start=f.period and f.period.start.isoformat(), period_end=f.period and f.period.end.isoformat(), source_key=f.source, quote=f.quote, use_as=f.use, sentence=f.sentence, op=None, from_key=None, to_key=None) for f in body.facts]
     calc = [('growth', f'{metric} growth', 'pct_change', start.key, end.key), ('change', f'{metric} change', 'difference', start.key, end.key)] + ([('counter_change', f'{counter[0].label} change', 'difference', counter[0].key, counter[1].key)] if len(counter) == 2 else [])
     facts += [dict(key=k, label=l, value=None, unit=None, period_label=None, period_start=None, period_end=None, source_key=None, quote=None, use_as='calculated', sentence=None, op=o, from_key=a, to_key=b) for k, l, o, a, b in calc]
-    queue = list(body.asset_ids)
+    queue = list(body.asset_ids); music = bundled_music(pid, body.music) if body.music else None
     with tx() as c:
         insert(c, 'storyboards', id=sid, project=pid, title=body.title, topic=body.topic, subject=body.subject, metric=body.metric, language=body.language, fictional=int(body.fictional), allow_synthetic_voice=int(body.allow_synthetic_voice), script_adapter=body.script_adapter, target_frames=TARGET_SECONDS * R.FPS, created=now, updated=now)
         for x in body.sources: store_source(c, sid, x, now)
@@ -314,6 +342,7 @@ def create_storyboard(pid: str, body: StoryboardIn):
             pick = queue.pop(0) if queue and x['visual']['type'] in R.IMAGE_LAYOUTS else None
             insert(c, 'scenes', id=nid(), storyboard=sid, position=i, role=x['role'], heading=x['heading'], sentences=json.dumps(x['sentences'], ensure_ascii=False), visual=json.dumps(x['visual']), frames=round(x['seconds'] * R.FPS), asset_id=pick)
         for r in body.rights: store_right(c, pid, sid, r, now)
+        if music: store_music(c, pid, sid, body.music, music, 'quiet', now)
         event(c, sid, 'created', {'adapter': adapter.name, 'external_calls': 0})
     return view(pid, sid)
 
@@ -404,6 +433,18 @@ def put_right(pid: str, sid: str, key: Key, body: RightIn):
     before = plan_now(pid, sid)
     with tx() as c: c.execute('DELETE FROM rights WHERE storyboard=? AND key=?', (sid, key)); store_right(c, pid, sid, body, time.time()); event(c, sid, 'rights recorded', {'key': key, 'licence': body.licence})
     return edit_result(pid, sid, before)
+
+@router.put('/api/projects/{pid}/storyboards/{sid}/music')
+def put_music(pid: str, sid: str, body: MusicIn):
+    """Choose a bundled track, your own imported audio, or neither for no music."""
+    before = plan_now(pid, sid); aid = body.asset_id
+    if aid and core.asset(pid, aid)['kind'] not in ('audio', 'stem'): raise HTTPException(400, 'Music must be an imported audio file')
+    if body.track: aid = bundled_music(pid, body.track)
+    with tx() as c: store_music(c, pid, sid, body.track, aid, body.level, time.time()); event(c, sid, 'music chosen', body.model_dump())
+    return edit_result(pid, sid, before)
+
+@router.get('/api/music/{track}')
+def hear_music(track: Track): return FileResponse(MUSIC_DIR / f'{track}.mp3', media_type='audio/mpeg')
 
 @router.post('/api/projects/{pid}/storyboards/{sid}/approvals')
 def approve(pid: str, sid: str, body: ApprovalIn):
@@ -558,10 +599,10 @@ def make_ledger(s, plan, mode, qc, cost, rid):
             src = s['source_by_key'].get(c['source_key']); row.update(kind='sourced', value=c['value'], unit=c['unit'], period={'label': c['period_label'], 'start': c['period_start'], 'end': c['period_end']}, quote=c['quote'],
                 source={k2: src[k2] for k2 in ('key', 'title', 'publisher', 'url', 'published', 'accessed')} | {'primary': bool(src['is_primary']), 'excerpt_sha256': digest(src['excerpt'])} if src else None)
         claims.append(row)
-    used_assets = {x for r in s['scenes'] for x in (r['asset_id'], r['narration_asset']) if x}; items = approval_items(s)
+    used_assets = {x for r in s['scenes'] for x in (r['asset_id'], r['narration_asset']) if x} | ({s['music']['asset_id']} if s['music'] else set()); items = approval_items(s)
     return {'ledger_version': 1, 'render': rid, 'mode': mode, 'made_at': stamp(time.time()), 'title': sb['title'], 'topic': sb['topic'], 'language': sb['language'], 'fictional': bool(sb['fictional']), 'claims': claims,
             'lines': [{'scene': e['role'], 'start': R.stamp(e['offset'] + a), 'text': t, 'kind': x['kind'], 'claims': x['claims']} for e in plan.scenes for x, t, (a, _) in zip(e['scene']['sentences'], e['display'], e['spans'])],
-            'narration': [{'scene': e['role'], 'voice': e['voice']} for e in plan.scenes], 'rights': [{k: r[k] for k in ('key', 'asset_id', 'asset_sha', 'holder', 'licence', 'licence_url', 'evidence', 'attribution', 'expires')} for r in s['rights'] if r['asset_id'] in used_assets],
+            'narration': [{'scene': e['role'], 'voice': e['voice']} for e in plan.scenes], 'music': {'name': plan.music['name'], 'asset_id': plan.music['id'], 'level': plan.music_level} if plan.music else None, 'rights': [{k: r[k] for k in ('key', 'asset_id', 'asset_sha', 'holder', 'licence', 'licence_url', 'evidence', 'attribution', 'expires')} for r in s['rights'] if r['asset_id'] in used_assets],
             'tools': [{'name': 'Anek fonts', 'licence': 'SIL Open Font License 1.1'}, {'name': 'FFmpeg', 'licence': 'LGPL/GPL, local program'}, {'name': 'resvg', 'licence': 'Apache-2.0 or MIT'}] + ([{'name': 'CMU Flite scratch voice', 'licence': 'BSD-style'}] if plan.synthetic_voice() else []),
             'approvals': [{'item': i['id'], 'label': i['label'], 'approved': i['approved'], 'approver': i['approver'], 'at': stamp(i['at']) if i['at'] else None} for i in items], 'corrections': [dict(e['detail'], at=stamp(e['at'])) for e in s['events'] if e['kind'] == 'fact corrected'],
             'warnings': [i for i in check(s, plan) if i['level'] == 'warn'], 'quality': qc, 'cost': cost}
@@ -575,7 +616,7 @@ def ledger_md(L):
         if c['kind'] == 'calculated': out.append(f"| {e(c['label'])} | {e(c['shown_as'])} | {e(c['interval'])} | {e(c['working'])} = {e(c['exact_value'])}{' (rounded)' if c['rounded'] else ''} |")
         else: src = c['source'] or {}; out.append(f"| {e(c['label'])} | {e(c['shown_as'])} | {e(c['period']['label'])} ({e(c['period']['start'])} to {e(c['period']['end'])}) | “{e(c['quote'])}” {e(src.get('title', 'NO SOURCE'))}, {e(src.get('published'))}, {e(src.get('url'))} |")
     out += ['', '## Narration by line', ''] + [f"- {l['start']} {l['scene']}: {e(l['text'])} ({l['kind']}{': ' + ', '.join(l['claims']) if l['claims'] else ''})" for l in L['lines']]
-    out += ['', '## Visuals and voice', ''] + [f"- {e(r['holder'])}: {e(r['licence'])}. {e(r['evidence'])} (sha256 {r['asset_sha'][:12]})" for r in L['rights']] + [f"- Voice: {', '.join(sorted({n['voice'] for n in L['narration']}))}"] + [f"- {t['name']}: {t['licence']}" for t in L['tools']]
+    out += ['', '## Visuals, voice and music', ''] + [f"- {e(r['holder'])}: {e(r['licence'])}. {e(r['evidence'])} (sha256 {r['asset_sha'][:12]})" for r in L['rights']] + [f"- Voice: {', '.join(sorted({n['voice'] for n in L['narration']}))}"] + ([f"- Music: {e(L['music']['name'])}, {L['music']['level']}"] if L['music'] else []) + [f"- {t['name']}: {t['licence']}" for t in L['tools']]
     if L['corrections']: out += ['', '## Corrections', ''] + [f"- {c['at']} {c['key']}: {e(c['before'].get('value', ''))} to {e(c['after'].get('value', ''))}. {e(c['reason'])}" for c in L['corrections']]
     if L['warnings']: out += ['', '## Warnings', ''] + [f"- {e(w['where'])}: {e(w['message'])}" for w in L['warnings']]
     done = [a for a in L['approvals'] if a['approved']]; out += ['', '## Approvals', '', f"{len(done)} of {len(L['approvals'])} items approved" + (f" by {', '.join(sorted({e(a['approver']) for a in done}))}." if done else '.')]

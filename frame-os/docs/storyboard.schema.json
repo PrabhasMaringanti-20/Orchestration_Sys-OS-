@@ -384,6 +384,23 @@
    "maxItems": 6,
    "title": "Asset Ids",
    "type": "array"
+  },
+  "music": {
+   "anyOf": [
+    {
+     "enum": [
+      "calm-tech",
+      "gentle-story",
+      "focus-minimal"
+     ],
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Music"
   }
  },
  "required": [

@@ -1,7 +1,7 @@
 {
-  "blocked_before_approval": 16,
-  "project": "62b90807956d4e83b5fa1dcd9cd9b1cb",
-  "storyboard": "a32ecaf27d9649d9a98906f5f02004b7",
+  "blocked_before_approval": 17,
+  "project": "524d29f81d624771b441532c6d3bf4d0",
+  "storyboard": "42c083f5fb7546e0b67206cacb377e8c",
   "invalidated": {
     "hook": [
       "narration",
@@ -26,7 +26,8 @@
   "kept": [
     "context",
     "explanation",
-    "counterpoint"
+    "counterpoint",
+    "music"
   ],
   "calculated": {
     "growth": {
@@ -45,7 +46,7 @@
   ],
   "renders": [
     {
-      "id": "8cd92854e2f34582b89d8d45c207ec07",
+      "id": "129dbe9716b041bbbb044b17d9b2b555",
       "quality": {
         "target_seconds": 60.0,
         "seconds": {
@@ -65,34 +66,35 @@
           1920
         ],
         "within_one_frame": true,
-        "loudness_lufs": -16.2,
-        "peak_db": -4.8
+        "loudness_lufs": -16.8,
+        "peak_db": -4.9
       },
       "cost": {
         "external_calls": 0,
         "paid_calls": 0,
         "paid_cost_inr": 0,
-        "wall_seconds": 94.8,
-        "cpu_seconds": 339.1,
+        "wall_seconds": 92.9,
+        "cpu_seconds": 333.3,
         "distinct_frames_drawn": 1800,
-        "stages_built": 22,
+        "stages_built": 23,
         "stages_reused": 0,
         "seconds_by_stage": {
-          "narration": 2.6,
+          "narration": 2.7,
           "captions": 0.0,
-          "visual": 174.5,
+          "visual": 163.8,
           "thumbnail": 0.2,
-          "mux": 2.1,
-          "quality check": 1.8
+          "music": 0.9,
+          "mux": 3.2,
+          "quality check": 1.6
         },
-        "output_bytes": 10319206
+        "output_bytes": 10668368
       },
       "stages": [
         {
           "scene": "hook",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.4
+          "seconds": 0.44
         },
         {
           "scene": "hook",
@@ -104,7 +106,7 @@
           "scene": "context",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.49
+          "seconds": 0.47
         },
         {
           "scene": "context",
@@ -116,7 +118,7 @@
           "scene": "chart",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.57
+          "seconds": 0.61
         },
         {
           "scene": "chart",
@@ -128,7 +130,7 @@
           "scene": "explanation",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.42
+          "seconds": 0.43
         },
         {
           "scene": "explanation",
@@ -140,7 +142,7 @@
           "scene": "counterpoint",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.37
+          "seconds": 0.39
         },
         {
           "scene": "counterpoint",
@@ -152,7 +154,7 @@
           "scene": "close",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.39
+          "seconds": 0.37
         },
         {
           "scene": "close",
@@ -164,72 +166,78 @@
           "scene": "hook",
           "stage": "visual",
           "status": "built",
-          "seconds": 19.73,
+          "seconds": 15.36,
           "distinct_frames": 210
         },
         {
           "scene": "chart",
           "stage": "visual",
           "status": "built",
-          "seconds": 28.1,
+          "seconds": 29.65,
           "distinct_frames": 420
         },
         {
           "scene": "context",
           "stage": "visual",
           "status": "built",
-          "seconds": 61.12,
+          "seconds": 56.85,
           "distinct_frames": 330
         },
         {
           "scene": "explanation",
           "stage": "visual",
           "status": "built",
-          "seconds": 21.89,
+          "seconds": 23.98,
           "distinct_frames": 270
         },
         {
           "scene": "counterpoint",
           "stage": "visual",
           "status": "built",
-          "seconds": 25.42,
+          "seconds": 22.74,
           "distinct_frames": 300
         },
         {
           "scene": "close",
           "stage": "visual",
           "status": "built",
-          "seconds": 18.25,
+          "seconds": 15.25,
           "distinct_frames": 270
         },
         {
           "scene": "thumbnail A",
           "stage": "thumbnail",
           "status": "built",
-          "seconds": 0.1
+          "seconds": 0.13
         },
         {
           "scene": "thumbnail B",
           "stage": "thumbnail",
           "status": "built",
-          "seconds": 0.11
+          "seconds": 0.12
+        },
+        {
+          "scene": "all",
+          "stage": "music",
+          "status": "built",
+          "seconds": 0.9
         },
         {
           "scene": "all",
           "stage": "mux",
           "status": "built",
-          "seconds": 2.12
+          "seconds": 3.24
         },
         {
           "scene": "all",
           "stage": "quality check",
           "status": "built",
-          "seconds": 1.79
+          "seconds": 1.55
         }
       ]
     },
     {
-      "id": "f312400c1f354866a61f3f19714c9e9b",
+      "id": "7a6746d7ec754e5f88fe735b0d1cdc45",
       "quality": {
         "target_seconds": 60.0,
         "seconds": {
@@ -249,40 +257,41 @@
           1920
         ],
         "within_one_frame": true,
-        "loudness_lufs": -16.2,
-        "peak_db": -4.8
+        "loudness_lufs": -16.8,
+        "peak_db": -4.9
       },
       "cost": {
         "external_calls": 0,
         "paid_calls": 0,
         "paid_cost_inr": 0,
-        "wall_seconds": 35.1,
-        "cpu_seconds": 121.4,
+        "wall_seconds": 38.4,
+        "cpu_seconds": 129.3,
         "distinct_frames_drawn": 900,
         "stages_built": 13,
-        "stages_reused": 9,
+        "stages_reused": 10,
         "seconds_by_stage": {
           "narration": 1.4,
           "captions": 0.0,
-          "visual": 56.8,
+          "visual": 60.0,
           "thumbnail": 0.2,
-          "mux": 1.9,
-          "quality check": 1.5
+          "music": 0.0,
+          "mux": 3.3,
+          "quality check": 1.6
         },
-        "output_bytes": 10375187
+        "output_bytes": 10729516
       },
       "stages": [
         {
           "scene": "hook",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.45
+          "seconds": 0.42
         },
         {
           "scene": "hook",
           "stage": "captions",
           "status": "built",
-          "seconds": 0.01
+          "seconds": 0.0
         },
         {
           "scene": "context",
@@ -300,7 +309,7 @@
           "scene": "chart",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.54
+          "seconds": 0.55
         },
         {
           "scene": "chart",
@@ -336,7 +345,7 @@
           "scene": "close",
           "stage": "narration",
           "status": "built",
-          "seconds": 0.39
+          "seconds": 0.41
         },
         {
           "scene": "close",
@@ -366,21 +375,21 @@
           "scene": "hook",
           "stage": "visual",
           "status": "built",
-          "seconds": 16.07,
+          "seconds": 17.1,
           "distinct_frames": 210
         },
         {
           "scene": "chart",
           "stage": "visual",
           "status": "built",
-          "seconds": 26.65,
+          "seconds": 28.15,
           "distinct_frames": 420
         },
         {
           "scene": "close",
           "stage": "visual",
           "status": "built",
-          "seconds": 14.03,
+          "seconds": 14.75,
           "distinct_frames": 270
         },
         {
@@ -397,15 +406,21 @@
         },
         {
           "scene": "all",
+          "stage": "music",
+          "status": "cache",
+          "seconds": 0.02
+        },
+        {
+          "scene": "all",
           "stage": "mux",
           "status": "built",
-          "seconds": 1.85
+          "seconds": 3.29
         },
         {
           "scene": "all",
           "stage": "quality check",
           "status": "built",
-          "seconds": 1.49
+          "seconds": 1.57
         }
       ]
     }

@@ -1,8 +1,8 @@
 {
   "ledger_version": 1,
-  "render": "8cd92854e2f34582b89d8d45c207ec07",
+  "render": "129dbe9716b041bbbb044b17d9b2b555",
   "mode": "final",
-  "made_at": "2026-12-28T16:18:06+00:00",
+  "made_at": "2026-12-28T16:31:35+00:00",
   "title": "How fast did Namoona Masala grow?",
   "topic": "What 25% revenue growth shows and hides at a fictional spice company",
   "language": "en",
@@ -366,10 +366,26 @@
       "voice": "synthetic"
     }
   ],
+  "music": {
+    "name": "Music, Calm tech.mp3",
+    "asset_id": "16f4d6792f27443997f68a18d42ef121",
+    "level": "quiet"
+  },
   "rights": [
     {
+      "key": "music",
+      "asset_id": "16f4d6792f27443997f68a18d42ef121",
+      "asset_sha": "1611f5f94efab31a0fd8f8f971746223549491b7d9c66051333ef4c3bcacf45f",
+      "holder": "Huashu (author of huashu-motion)",
+      "licence": "Free for any use, rights waived by the author",
+      "licence_url": "https://github.com/alchaincyf/huashu-motion",
+      "evidence": "AI-generated instrumental, shortened. Licence text: music/LICENSE.md. The author gives no promise that a platform will not flag it.",
+      "attribution": "",
+      "expires": null
+    },
+    {
       "key": "storefront",
-      "asset_id": "bdcb10d5b70a446bbcb6deac207978a9",
+      "asset_id": "f453fc442a6d43198b5fa0085975601a",
       "asset_sha": "fbf949da2005b8676a4cad8c0fa9666c2079ae4769e2c03a1fa5bd714c74dd10",
       "holder": "FRAME OS demo fixture",
       "licence": "CC0 1.0",
@@ -403,112 +419,119 @@
       "label": "Revenue: ₹80 crore (FY2024-25)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:rev_end",
       "label": "Revenue: ₹100 crore (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:outlets",
       "label": "New shops added: 1,200 (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:sachet",
       "label": "Price of the new trial sachet: ₹10 (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:margin_start",
       "label": "Operating margin: 12% (FY2024-25)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:margin_end",
       "label": "Operating margin: 10% (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:growth",
       "label": "Revenue growth: 25% (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:change",
       "label": "Revenue change: ₹20 crore (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "claim:counter_change",
       "label": "Operating margin change: 2 percentage points (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "script:hook",
       "label": "Script, hook (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "script:context",
       "label": "Script, context (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "script:chart",
       "label": "Script, chart",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "script:explanation",
       "label": "Script, explanation",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "script:counterpoint",
       "label": "Script, counterpoint (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "script:close",
       "label": "Script, close (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
+    },
+    {
+      "item": "rights:music",
+      "label": "Music, Calm tech.mp3: Free for any use, rights waived by the author",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T16:30:02+00:00"
     },
     {
       "item": "rights:storefront",
       "label": "storefront.png: CC0 1.0",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:16:32+00:00"
+      "at": "2026-12-28T16:30:02+00:00"
     }
   ],
   "corrections": [],
@@ -539,26 +562,27 @@
       1920
     ],
     "within_one_frame": true,
-    "loudness_lufs": -16.2,
-    "peak_db": -4.8
+    "loudness_lufs": -16.8,
+    "peak_db": -4.9
   },
   "cost": {
     "external_calls": 0,
     "paid_calls": 0,
     "paid_cost_inr": 0,
-    "wall_seconds": 94.8,
-    "cpu_seconds": 339.1,
+    "wall_seconds": 92.9,
+    "cpu_seconds": 333.3,
     "distinct_frames_drawn": 1800,
-    "stages_built": 22,
+    "stages_built": 23,
     "stages_reused": 0,
     "seconds_by_stage": {
-      "narration": 2.6,
+      "narration": 2.7,
       "captions": 0.0,
-      "visual": 174.5,
+      "visual": 163.8,
       "thumbnail": 0.2,
-      "mux": 2.1,
-      "quality check": 1.8
+      "music": 0.9,
+      "mux": 3.2,
+      "quality check": 1.6
     },
-    "output_bytes": 10319206
+    "output_bytes": 10668368
   }
 }

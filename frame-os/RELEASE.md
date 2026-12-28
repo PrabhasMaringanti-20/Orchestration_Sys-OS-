@@ -13,6 +13,16 @@ One turmeric tile runs through the whole video on plain paper. It becomes the gr
 
 Old exports are kept, but the first export after this update redraws every scene. To get the earlier colourful look back, use `git checkout bcc4c89 -- frame-os/storyboard_render.py frame-os/demo frame-os/tests frame-os/examples` from the repository root.
 
+## Background music
+
+Each storyboard can have one track. Choose it in the Music panel, or with `music` in the JSON.
+
+- Three calm AI-generated instrumentals are bundled in `music/`. Their author waived all rights, but does not promise that a platform's copyright system will never flag them. See `music/LICENSE.md`.
+- Your own audio works too: import it, choose it, then add its rights. Short tracks repeat, with an audible join.
+- Music needs rights approval before a final export, like a picture does.
+- It gets quieter while the voice speaks and fades out over the last 2.5 seconds.
+- Changing the music does not redraw any scene. Correcting a fact does not touch the music.
+
 ## Set up
 
 Needs Python 3.11 or later and FFmpeg 5 or later.
@@ -48,21 +58,21 @@ Measured on a 4-core Linux container with FFmpeg 6.1. `examples/` holds these ex
 | Growth shown | 25%, FY2024-25 to FY2025-26 | 20%, FY2024-25 to FY2025-26 |
 | Frames after muxing | 1,800 of 1,800 | 1,800 of 1,800 |
 | Duration | 60.000 s | 60.000 s |
-| Render time | 95 s | 35 s |
-| Stages built / reused | 22 / 0 | 13 / 9 |
+| Render time | 93 s | 38 s |
+| Stages built / reused | 23 / 0 | 13 / 10 |
 | External calls, paid calls | 0, 0 | 0, 0 |
 
 ## Verified
 
-- Tests: 63 new tests plus the original v0.1 smoke test pass on Python 3.11, 3.13 and 3.14. Removing either citation check or breaking the growth formula makes tests fail.
+- Tests: 70 new tests plus the original v0.1 smoke test pass on Python 3.11, 3.13 and 3.14. Removing either citation check or breaking the growth formula makes tests fail.
 - The complete demo passes inside a network namespace where outside addresses are unreachable.
-- The editor was driven in Chromium: load, approve, correct, render, edit captions, compare channels. No console errors, no outside requests, no sideways scroll at 390 px.
+- The editor was driven in Chromium: load, approve, change music, correct, render, edit captions, compare channels. No console errors, no outside requests, no sideways scroll at 390 px.
 - Own recordings work end to end, using synthetic tones as stand-ins for a voice.
 - v0.1 opens a v0.2 data folder, and v0.2 opens a v0.1 database.
 
 ## Untested
 
-- Real human recordings, and how the scratch voice sounds. Levels and duration were measured; nobody has listened.
+- Real human recordings, and how the scratch voice sounds. Levels and duration were measured; nobody has listened. The same goes for the music mix.
 - Live YouTube Data API calls. Only a fake transport was used.
 - Windows and macOS. Most Windows FFmpeg builds have no Flite voice, so scenes stay silent there until you record them.
 - Hindi, Telugu and Tamil scripts in a full render. Letter shaping was checked by eye on one frame.
@@ -71,7 +81,7 @@ Measured on a 4-core Linux container with FFmpeg 6.1. `examples/` holds these ex
 ## Deferred
 
 - A model-written script. The adapter seam is in `script_adapter.py`; nothing is connected.
-- Video clips as scene visuals, background music, and one continuous recording split across scenes.
+- Video clips as scene visuals and one continuous recording split across scenes.
 - Other lengths and frame rates. This release makes 60 s at 30 fps.
 - Authenticated approvers. Names are typed in.
 

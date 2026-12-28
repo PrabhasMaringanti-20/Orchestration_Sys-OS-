@@ -10,7 +10,7 @@ class Arithmetic(unittest.TestCase):
         said = ' '.join(x['resolved'] for s in r['scenes'] for x in s['sentences']); self.assertIn('grew 20% in one year', said); self.assertIn('₹96 crore', said)
         for old in ('25%', '₹100', '₹20 crore'): self.assertNotIn(old, said)
     def test_only_dependent_scenes_are_invalidated(self):
-        r = Board().patch('/claims/rev_end', **CORRECTION); self.assertEqual(set(r['invalidated']), {'hook', 'chart', 'close', 'thumbnails'}); self.assertEqual(r['kept'], ['context', 'explanation', 'counterpoint'])
+        r = Board().patch('/claims/rev_end', **CORRECTION); self.assertEqual(set(r['invalidated']), {'hook', 'chart', 'close', 'thumbnails'}); self.assertEqual(r['kept'], ['context', 'explanation', 'counterpoint', 'music'])
         for role in ('hook', 'chart', 'close'): self.assertEqual(r['invalidated'][role], ['narration', 'captions', 'visual'])
         self.assertEqual(r['invalidated']['thumbnails'], ['A', 'B'])
     def test_fall_flat_rounding_and_zero_base(self):
@@ -49,7 +49,7 @@ class Gate(unittest.TestCase):
 
 class Rights(unittest.TestCase):
     def right(self, b, **x):
-        base = {k: v for k, v in b.get()['rights'][0].items() if k not in ('asset_sha', 'created')}; base.update(allows_commercial=True, allows_derivatives=True); r = client.put(b.base + '/rights/storefront', json={**base, **x}); self.assertEqual(r.status_code, 200, r.text); return b.codes()
+        base = {k: v for k, v in next(r for r in b.get()['rights'] if r['key'] == 'storefront').items() if k not in ('asset_sha', 'created')}; base.update(allows_commercial=True, allows_derivatives=True); r = client.put(b.base + '/rights/storefront', json={**base, **x}); self.assertEqual(r.status_code, 200, r.text); return b.codes()
     def test_missing_incomplete_and_expired(self):
         self.assertIn('rights_missing', Board(fixture(rights=[])).codes()); b = Board(); self.assertIn('rights_incomplete', self.right(b, allows_commercial=False)); self.assertIn('rights_expired', self.right(b, expires='2020-01-01'))
     def test_edit_revokes_approval(self): b = Board(); b.approve(); self.assertEqual(self.right(b, licence='Other'), {'rights_not_approved'})

@@ -6,6 +6,7 @@
   "language": "en",
   "fictional": true,
   "allow_synthetic_voice": true,
+  "music": "calm-tech",
   "script_adapter": "mock",
   "sources": [
     {
