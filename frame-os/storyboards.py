@@ -104,7 +104,7 @@ class StoryboardPatch(Strict): title: Text(120, 1) | None = None; allow_syntheti
 class ApprovalItem(Strict): id: Text(120, 1); hash: Text(64, 1)
 class ApprovalIn(Strict): scope: Literal['facts', 'rights']; approver: Text(80, 1); items: list[ApprovalItem] = Field(min_length=1, max_length=80)
 class MusicIn(Strict):
-    track: Track | None = None; asset_id: Text(64, 1) | None = None; level: Literal['quiet', 'medium'] = 'quiet'
+    track: Track | None = None; asset_id: Text(64, 1) | None = None; level: Literal['quiet', 'medium', 'loud'] = 'medium'
     @model_validator(mode='after')
     def one_source(self):
         if self.track and self.asset_id: raise ValueError('Choose a bundled track or your own audio, not both')
@@ -342,7 +342,7 @@ def create_storyboard(pid: str, body: StoryboardIn):
             pick = queue.pop(0) if queue and x['visual']['type'] in R.IMAGE_LAYOUTS else None
             insert(c, 'scenes', id=nid(), storyboard=sid, position=i, role=x['role'], heading=x['heading'], sentences=json.dumps(x['sentences'], ensure_ascii=False), visual=json.dumps(x['visual']), frames=round(x['seconds'] * R.FPS), asset_id=pick)
         for r in body.rights: store_right(c, pid, sid, r, now)
-        if music: store_music(c, pid, sid, body.music, music, 'quiet', now)
+        if music: store_music(c, pid, sid, body.music, music, 'medium', now)
         event(c, sid, 'created', {'adapter': adapter.name, 'external_calls': 0})
     return view(pid, sid)
 

@@ -1,8 +1,8 @@
 {
   "ledger_version": 1,
-  "render": "7a6746d7ec754e5f88fe735b0d1cdc45",
+  "render": "ca28d954c3ed48cda08b54f1d9ee623a",
   "mode": "final",
-  "made_at": "2026-12-28T16:32:13+00:00",
+  "made_at": "2026-12-28T16:46:04+00:00",
   "title": "How fast did Namoona Masala grow?",
   "topic": "What 25% revenue growth shows and hides at a fictional spice company",
   "language": "en",
@@ -368,13 +368,13 @@
   ],
   "music": {
     "name": "Music, Calm tech.mp3",
-    "asset_id": "16f4d6792f27443997f68a18d42ef121",
-    "level": "quiet"
+    "asset_id": "2246d80e39dc4dd0ac66979b4a2dacff",
+    "level": "medium"
   },
   "rights": [
     {
       "key": "music",
-      "asset_id": "16f4d6792f27443997f68a18d42ef121",
+      "asset_id": "2246d80e39dc4dd0ac66979b4a2dacff",
       "asset_sha": "1611f5f94efab31a0fd8f8f971746223549491b7d9c66051333ef4c3bcacf45f",
       "holder": "Huashu (author of huashu-motion)",
       "licence": "Free for any use, rights waived by the author",
@@ -385,7 +385,7 @@
     },
     {
       "key": "storefront",
-      "asset_id": "f453fc442a6d43198b5fa0085975601a",
+      "asset_id": "6148b84087db43caaba6c1beb076176d",
       "asset_sha": "fbf949da2005b8676a4cad8c0fa9666c2079ae4769e2c03a1fa5bd714c74dd10",
       "holder": "FRAME OS demo fixture",
       "licence": "CC0 1.0",
@@ -419,119 +419,119 @@
       "label": "Revenue: ₹80 crore (FY2024-25)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "claim:rev_end",
       "label": "Revenue: ₹96 crore (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:31:35+00:00"
+      "at": "2026-12-28T16:45:22+00:00"
     },
     {
       "item": "claim:outlets",
       "label": "New shops added: 1,200 (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "claim:sachet",
       "label": "Price of the new trial sachet: ₹10 (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "claim:margin_start",
       "label": "Operating margin: 12% (FY2024-25)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "claim:margin_end",
       "label": "Operating margin: 10% (FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "claim:growth",
       "label": "Revenue growth: 20% (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:31:35+00:00"
+      "at": "2026-12-28T16:45:22+00:00"
     },
     {
       "item": "claim:change",
       "label": "Revenue change: ₹16 crore (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:31:35+00:00"
+      "at": "2026-12-28T16:45:22+00:00"
     },
     {
       "item": "claim:counter_change",
       "label": "Operating margin change: 2 percentage points (FY2024-25 to FY2025-26)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "script:hook",
       "label": "Script, hook (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "script:context",
       "label": "Script, context (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "script:chart",
       "label": "Script, chart",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "script:explanation",
       "label": "Script, explanation",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "script:counterpoint",
       "label": "Script, counterpoint (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "script:close",
       "label": "Script, close (1 line marked as not a fact)",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "rights:music",
       "label": "Music, Calm tech.mp3: Free for any use, rights waived by the author",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     },
     {
       "item": "rights:storefront",
       "label": "storefront.png: CC0 1.0",
       "approved": true,
       "approver": "Demo reviewer",
-      "at": "2026-12-28T16:30:02+00:00"
+      "at": "2026-12-28T16:43:49+00:00"
     }
   ],
   "corrections": [
@@ -548,7 +548,7 @@
         "quote": "Revenue from operations for the year ended 31 March 2026 is restated to ₹96 crore"
       },
       "reason": "Company restated its revenue",
-      "at": "2026-12-28T16:31:35+00:00"
+      "at": "2026-12-28T16:45:22+00:00"
     }
   ],
   "warnings": [
@@ -585,20 +585,20 @@
     "external_calls": 0,
     "paid_calls": 0,
     "paid_cost_inr": 0,
-    "wall_seconds": 38.4,
-    "cpu_seconds": 129.3,
+    "wall_seconds": 42.2,
+    "cpu_seconds": 142.3,
     "distinct_frames_drawn": 900,
     "stages_built": 13,
     "stages_reused": 10,
     "seconds_by_stage": {
-      "narration": 1.4,
+      "narration": 1.6,
       "captions": 0.0,
-      "visual": 60.0,
+      "visual": 65.5,
       "thumbnail": 0.2,
       "music": 0.0,
-      "mux": 3.3,
-      "quality check": 1.6
+      "mux": 3.5,
+      "quality check": 1.8
     },
-    "output_bytes": 10729516
+    "output_bytes": 10738245
   }
 }

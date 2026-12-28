@@ -20,6 +20,7 @@ Each storyboard can have one track. Choose it in the Music panel, or with `music
 - Three calm AI-generated instrumentals are bundled in `music/`. Their author waived all rights, but does not promise that a platform's copyright system will never flag them. See `music/LICENSE.md`.
 - Your own audio works too: import it, choose it, then add its rights. Short tracks repeat, with an audible join.
 - Music needs rights approval before a final export, like a picture does.
+- Three levels: Quiet, Medium (the default) and Loud. Storyboards keep the level they were saved with.
 - It gets quieter while the voice speaks and fades out over the last 2.5 seconds.
 - Changing the music does not redraw any scene. Correcting a fact does not touch the music.
 
@@ -58,7 +59,7 @@ Measured on a 4-core Linux container with FFmpeg 6.1. `examples/` holds these ex
 | Growth shown | 25%, FY2024-25 to FY2025-26 | 20%, FY2024-25 to FY2025-26 |
 | Frames after muxing | 1,800 of 1,800 | 1,800 of 1,800 |
 | Duration | 60.000 s | 60.000 s |
-| Render time | 93 s | 38 s |
+| Render time | 93 s | 42 s |
 | Stages built / reused | 23 / 0 | 13 / 10 |
 | External calls, paid calls | 0, 0 | 0, 0 |
 

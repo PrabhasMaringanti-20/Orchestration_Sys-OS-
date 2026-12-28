@@ -412,8 +412,9 @@ def build_narration(plan, e, tmp: Path):
 
 
 # ---- music ----------------------------------------------------------------------------------
-MUSIC_LUFS = {'quiet': -24, 'medium': -19}     # in the pauses; narration is -16 and pushes the music lower while it speaks
+MUSIC_LUFS = {'quiet': -24, 'medium': -20, 'loud': -16}     # in the pauses; narration is -16 and pushes the music lower while it speaks
 DUCK = 'sidechaincompress=threshold=0.02:ratio=4:attack=60:release=700'
+LIMIT = 'alimiter=limit=0.84:attack=5:release=60:level=0'     # voice and music together stay below -1.5 dB
 
 def loudness(*source):
     log = run(['ffmpeg', '-hide_banner', '-nostdin', *source, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-']); tail = log[log.rfind('Summary:'):]
@@ -424,7 +425,7 @@ def build_music(plan, tmp: Path):
     """One levelled bed for the whole video. A short track repeats; gain is constant, so the music keeps its own dynamics."""
     seconds = plan.total / FPS; source = ['-stream_loop', -1, '-protocol_whitelist', 'file', '-i', plan.music['path'], '-t', seconds]; level, peak = loudness(*source)
     if level < -60: raise RuntimeError(f"'{plan.music['name']}' is silent. Choose other music.")
-    gain = min(MUSIC_LUFS[plan.music_level] - level, -9 - peak); out = tmp / 'music.wav'
+    gain = min(MUSIC_LUFS[plan.music_level] - level, -3 - peak); out = tmp / 'music.wav'
     ff(*source, '-vn', '-af', f'volume={gain:.2f}dB,aresample={RATE},aformat=sample_fmts=s16:channel_layouts=stereo,afade=t=in:d=0.4,afade=t=out:st={max(0, seconds - 2.5):.3f}:d=2.5,apad,atrim=end_sample={plan.total * SPF}', '-c:a', 'pcm_s16le', '-fflags', '+bitexact', out)
     return out, {'gain_db': round(gain, 2)}
 
@@ -553,7 +554,7 @@ def render(snap, mode, root: Path, out: Path, on_stage=lambda s: None):
     video = out / 'video.mp4'; label = 'Fictional example. ' if snap['storyboard']['fictional'] else ''
     voice = ['-f', 'concat', '-safe', 0, '-i', listing('a.txt', 'wav')]; sound = ['-map', '1:a:0']
     if any(e['voice'] != 'silent' for e in plan.scenes) and loudness(*voice)[1] < -60: raise RuntimeError('Audio check failed: narration is silent')     # checked before music can hide it
-    if bed: sound = ['-i', bed, '-filter_complex', f'[1:a]asplit[v][key];[2:a][key]{DUCK}[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]']
+    if bed: sound = ['-i', bed, '-filter_complex', f'[1:a]asplit[v][key];[2:a][key]{DUCK}[m];[v][m]amix=inputs=2:duration=first:normalize=0,{LIMIT}[a]', '-map', '[a]']
     ff('-f', 'concat', '-safe', 0, '-i', listing('v.txt', 'mp4'), *voice, *sound, '-map', '0:v:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
        '-metadata', f"title={snap['storyboard']['title']}", '-metadata', f'comment={label}{"Draft, not approved." if mode == "draft" else "Facts and rights approved in FRAME OS."}', '-movflags', '+faststart', video)
     note('all', 'mux', 'built', t); t = clock(); qc = measure_output(video, plan.total, plan.size); note('all', 'quality check', 'built', t)

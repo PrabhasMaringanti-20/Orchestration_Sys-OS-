@@ -2,7 +2,7 @@
 
 **Fictional example.** The company, figures and sources below are invented for testing.
 
-Render 129dbe97, made 2026-12-28T16:31:35+00:00.
+Render 9ae7c7e6, made 2026-12-28T16:45:22+00:00.
 
 ## Claims
 
@@ -39,7 +39,7 @@ Render 129dbe97, made 2026-12-28T16:31:35+00:00.
 - Huashu (author of huashu-motion): Free for any use, rights waived by the author. AI-generated instrumental, shortened. Licence text: music/LICENSE.md. The author gives no promise that a platform will not flag it. (sha256 1611f5f94efa)
 - FRAME OS demo fixture: CC0 1.0. Original vector drawing made for this demo. Editable file: demo/storefront.svg. (sha256 fbf949da2005)
 - Voice: synthetic
-- Music: Music, Calm tech.mp3, quiet
+- Music: Music, Calm tech.mp3, medium
 - Anek fonts: SIL Open Font License 1.1
 - FFmpeg: LGPL/GPL, local program
 - resvg: Apache-2.0 or MIT

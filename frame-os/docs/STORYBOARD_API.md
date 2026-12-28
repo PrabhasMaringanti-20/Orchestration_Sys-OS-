@@ -14,7 +14,7 @@ All routes are served on `127.0.0.1:8765` behind the existing Host and Origin gu
 | `POST {b}/scenes/{role}/narration` | Multipart: `file`, `speaker`, `consent=true` |
 | `GET {b}/scenes/{role}/still.png` | Settled preview frame |
 | `PUT {b}/rights/{key}` | Record rights for an asset |
-| `PUT {b}/music` | `track` (`calm-tech`, `gentle-story`, `focus-minimal`) or `asset_id` of imported audio, and `level` (`quiet`, `medium`). Send neither for no music |
+| `PUT {b}/music` | `track` (`calm-tech`, `gentle-story`, `focus-minimal`) or `asset_id` of imported audio, and `level` (`quiet`, `medium`, `loud`; `medium` if left out). Send neither for no music |
 | `GET /api/music/{track}` | Listen to a bundled track |
 | `POST {b}/approvals` | `scope`, `approver`, `items: [{id, hash}]`, copied from `approvals` in `GET {b}` |
 | `GET`, `PUT`, `DELETE {b}/captions` | Read, edit or reset the SRT |
