@@ -1,5 +1,8 @@
-# FRAME OS — Private Studio v0.1
+# FRAME OS — Private Studio v0.2
 A local-first, single-user media production toolkit. This is a real first milestone, not a finished AI filmmaker or a cloud-hosted service.
+
+## Storyboards (new in v0.2)
+Build a 60-second 9:16 business explainer from sourced figures. Correct one fact and only the scenes that use it are rebuilt. Start with [RELEASE.md](RELEASE.md) for the demo, test results, limits and rollback, and [docs/STORYBOARD_API.md](docs/STORYBOARD_API.md) for the API.
 
 ## Start on Windows
 1. Extract this ZIP into a folder you control (not a shared or synchronized folder if privacy is important).
@@ -37,7 +40,7 @@ Acquire a compatible faster-whisper CTranslate2 model (e.g. small or medium) fro
 $env:FRAME_WHISPER_MODEL = "C:\models\faster-whisper-small"
 .venv\Scripts\python.exe run.py
 ```
-Linux/macOS: `export FRAME_WHISPER_MODEL=/absolute/path/to/model`. Default CPU/int8. For an appropriately configured CUDA environment, set FRAME_WHISPER_DEVICE=cuda and FRAME_WHISPER_COMPUTE=float16. A larger model may improve Telugu accuracy at greater compute cost. Review subtitles and pronunciation before publication. There is no translation or subtitle editor in v0.1.
+Linux/macOS: `export FRAME_WHISPER_MODEL=/absolute/path/to/model`. Default CPU/int8. For an appropriately configured CUDA environment, set FRAME_WHISPER_DEVICE=cuda and FRAME_WHISPER_COMPUTE=float16. A larger model may improve Telugu accuracy at greater compute cost. Review subtitles and pronunciation before publication. There is no translation. Storyboard captions are editable; Whisper subtitles are not.
 
 ### Demucs
 Acquire the official htdemucs-compatible local model repository including the required model definitions/weights. Set FRAME_DEMUCS_REPO to the absolute directory containing these files. The app calls Demucs with --repo, so a processing job does not need to contact a model server. CPU is default; optionally set FRAME_DEMUCS_DEVICE=cuda with a compatible Torch install. Demucs outputs vocals, drums, bass, other; music removal is approximate and depends on the source. A low gain is not mathematically exact silence. In a dialogue-over-music clip, separation can leave artifacts or affect spoken voice. Listen before exporting.
@@ -53,7 +56,7 @@ Use only files you own or have permission to edit. The application does not fetc
 - No face or voice data is collected at this stage; a later avatar module must be opt-in. Your actual machine, not the browser display, runs the service.
 
 ## Verification
-Run `python tests/smoke.py` (install httpx if needed). It creates synthetic non-musical test files in a temporary directory, tests local-origin guards, imports files, runs a real FFmpeg processing job and validates output duration and audio/video tracks. It checks missing-model errors. It does not verify AI inference, visual browser layout on all screen sizes, security hardening or Windows setup, which need follow-up testing.
+Run `python tests/run_all.py` for everything (install httpx if needed). `tests/smoke.py` covers the v0.1 pipeline: it creates synthetic non-musical test files in a temporary directory, tests local-origin guards, imports files, runs a real FFmpeg processing job and validates output duration and audio/video tracks. It checks missing-model errors. It does not verify AI inference, visual browser layout on all screen sizes, security hardening or Windows setup, which need follow-up testing.
 
 ## Next development milestones
 1. Audio/ASR: validate CPU/GPU local inference on real Telugu sample; waveform/timeline, region edits, stem preview, silence time-map, subtitle editor and caption styling. Separate source stems once, then reuse them during non-destructive remix. Include background ducking, noise profiles and speech-aware denoise.
@@ -67,4 +70,4 @@ Run `python tests/smoke.py` (install httpx if needed). It creates synthetic non-
 Base toolkit has no paid subscriptions or API fees. Existing computer and electricity are required. Model files are free to acquire subject to provider/license terms, with hardware-dependent speed and disk/RAM usage. Optional paid integrations and cloud hosting are future decisions; they will never be enabled by default. No purchase was made.
 
 ## Known limitations
-No full video editor, generative VFX, cinematic avatar, automatic topic/script generation, cloud orchestration, or publishing yet. No automatic music ducking/precise stem mixer yet; one background and one effect per job. No public sharing. This build intentionally prioritizes a functioning private media engine.
+No full video editor, generative VFX, cinematic avatar, model-written scripts, cloud orchestration, or publishing yet. No automatic music ducking/precise stem mixer yet; one background and one effect per job. No public sharing. This build intentionally prioritizes a functioning private media engine.

@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parent
 DATA=Path(os.getenv('FRAME_DATA',str(ROOT/'data'))).resolve(); DATA.mkdir(parents=True,exist_ok=True)
 DB=DATA/'studio.sqlite3'; LOCK=threading.RLock(); EXEC=ThreadPoolExecutor(max_workers=1)
 MAX_BYTES=int(os.getenv('FRAME_MAX_UPLOAD_MB','1024'))*1024*1024
-app=FastAPI(title='FRAME OS',version='0.1.0',docs_url=None,redoc_url=None)
+app=FastAPI(title='FRAME OS',version='0.2.0',docs_url=None,redoc_url=None)
 app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
 
 # Local-only application: reject cross-origin writes and non-loopback Host headers.
@@ -172,7 +172,7 @@ def home():return FileResponse(ROOT/'static'/'index.html')
 @app.get('/api/health')
 def health():
     import importlib.util
-    return {'ffmpeg':bool(shutil.which('ffmpeg')),'whisper':bool(importlib.util.find_spec('faster_whisper')) and Path(os.getenv('FRAME_WHISPER_MODEL','__missing__')).is_dir(),'demucs':bool(importlib.util.find_spec('demucs')) and Path(os.getenv('FRAME_DEMUCS_REPO','__missing__')).is_dir(),'mode':'local-only','external_requests':False}
+    return {'ffmpeg':bool(shutil.which('ffmpeg')),'whisper':bool(importlib.util.find_spec('faster_whisper')) and Path(os.getenv('FRAME_WHISPER_MODEL','__missing__')).is_dir(),'demucs':bool(importlib.util.find_spec('demucs')) and Path(os.getenv('FRAME_DEMUCS_REPO','__missing__')).is_dir(),'mode':'local-only','external_requests':storyboards.Y.enabled(),'scratch_voice':storyboards.R.has_scratch_voice(),'script_adapter':'mock'}
 @app.get('/api/projects')
 def projects():return rows('SELECT * FROM projects ORDER BY created DESC')
 @app.post('/api/projects')
@@ -206,7 +206,7 @@ async def upload(pid:str,file:UploadFile=File(...)):
     finally:await file.close()
 @app.get('/api/projects/{pid}/assets/{aid}')
 def download(pid:str,aid:str):
-    a=asset(pid,aid); path=Path(a['path']); return FileResponse(path,filename=a['name'] if path.suffix=='.srt' else None)
+    a=asset(pid,aid); path=Path(a['path']); return FileResponse(path,filename=a['name'] if a['kind'] in ('subtitle','document') else None)
 @app.post('/api/projects/{pid}/jobs')
 def create_job(pid:str,p:Pipeline):
     project(pid)
@@ -219,3 +219,7 @@ def create_job(pid:str,p:Pipeline):
     jid=uuid.uuid4().hex; now=time.time(); config=p.model_dump()
     with connect() as c:c.execute('INSERT INTO jobs VALUES(?,?,?,?,?,?,?,?)',(jid,pid,'queued','Waiting',json.dumps(config),None,now,now))
     EXEC.submit(process,jid,pid,config);return {'id':jid,'status':'queued'}
+
+# Storyboard release: shares connect(), asset(), EXEC and the loopback guard above.
+import storyboards
+storyboards.install(sys.modules[__name__])

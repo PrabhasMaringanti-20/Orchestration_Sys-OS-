@@ -1,0 +1,564 @@
+{
+  "ledger_version": 1,
+  "render": "9c870d25e24740afa0f656a9df74f7ea",
+  "mode": "final",
+  "made_at": "2026-12-28T14:49:01+00:00",
+  "title": "How fast did Namoona Masala grow?",
+  "topic": "What 25% revenue growth shows and hides at a fictional spice company",
+  "language": "en",
+  "fictional": true,
+  "claims": [
+    {
+      "id": "growth",
+      "label": "Revenue growth",
+      "shown_as": "25%",
+      "scenes": [
+        "hook",
+        "chart",
+        "close"
+      ],
+      "kind": "calculated",
+      "from_claims": [
+        "rev_start",
+        "rev_end"
+      ],
+      "interval": "FY2024-25 to FY2025-26",
+      "working": "(100 − 80) ÷ 80 × 100",
+      "exact_value": "25",
+      "rounded": false
+    },
+    {
+      "id": "rev_start",
+      "label": "Revenue",
+      "shown_as": "₹80 crore",
+      "scenes": [
+        "context",
+        "chart"
+      ],
+      "kind": "sourced",
+      "value": "80",
+      "unit": "INR_crore",
+      "period": {
+        "label": "FY2024-25",
+        "start": "2024-04-01",
+        "end": "2025-03-31"
+      },
+      "quote": "Revenue from operations for the year ended 31 March 2025 was ₹80 crore",
+      "source": {
+        "key": "report_2025",
+        "title": "Namoona Masala annual report FY2024-25",
+        "publisher": "Namoona Masala (fictional)",
+        "url": "https://namoona-masala.example/investors/annual-report-2024-25",
+        "published": "2025-08-14",
+        "accessed": "2026-12-28",
+        "primary": true,
+        "excerpt_sha256": "50c5bb738e1aed3a7e8a0e2484aa86d02443fd80a753493555d8a3043141b065"
+      }
+    },
+    {
+      "id": "rev_end",
+      "label": "Revenue",
+      "shown_as": "₹100 crore",
+      "scenes": [
+        "chart"
+      ],
+      "kind": "sourced",
+      "value": "100",
+      "unit": "INR_crore",
+      "period": {
+        "label": "FY2025-26",
+        "start": "2025-04-01",
+        "end": "2026-03-31"
+      },
+      "quote": "Revenue from operations for the year ended 31 March 2026 was ₹100 crore",
+      "source": {
+        "key": "report_2026",
+        "title": "Namoona Masala annual report FY2025-26",
+        "publisher": "Namoona Masala (fictional)",
+        "url": "https://namoona-masala.example/investors/annual-report-2025-26",
+        "published": "2026-08-12",
+        "accessed": "2026-12-28",
+        "primary": true,
+        "excerpt_sha256": "80b9f5968e6fdba00b1efe58d1beefc41391e621e77f3727d0e2abba609ed407"
+      }
+    },
+    {
+      "id": "change",
+      "label": "Revenue change",
+      "shown_as": "₹20 crore",
+      "scenes": [
+        "chart"
+      ],
+      "kind": "calculated",
+      "from_claims": [
+        "rev_start",
+        "rev_end"
+      ],
+      "interval": "FY2024-25 to FY2025-26",
+      "working": "100 − 80",
+      "exact_value": "20",
+      "rounded": false
+    },
+    {
+      "id": "outlets",
+      "label": "New shops added",
+      "shown_as": "1,200",
+      "scenes": [
+        "explanation"
+      ],
+      "kind": "sourced",
+      "value": "1200",
+      "unit": "count",
+      "period": {
+        "label": "FY2025-26",
+        "start": "2025-04-01",
+        "end": "2026-03-31"
+      },
+      "quote": "We added 1,200 retail outlets during the year",
+      "source": {
+        "key": "report_2026",
+        "title": "Namoona Masala annual report FY2025-26",
+        "publisher": "Namoona Masala (fictional)",
+        "url": "https://namoona-masala.example/investors/annual-report-2025-26",
+        "published": "2026-08-12",
+        "accessed": "2026-12-28",
+        "primary": true,
+        "excerpt_sha256": "80b9f5968e6fdba00b1efe58d1beefc41391e621e77f3727d0e2abba609ed407"
+      }
+    },
+    {
+      "id": "sachet",
+      "label": "Price of the new trial sachet",
+      "shown_as": "₹10",
+      "scenes": [
+        "explanation"
+      ],
+      "kind": "sourced",
+      "value": "10",
+      "unit": "INR",
+      "period": {
+        "label": "FY2025-26",
+        "start": "2025-04-01",
+        "end": "2026-03-31"
+      },
+      "quote": "introduced a ₹10 trial sachet in June 2025",
+      "source": {
+        "key": "report_2026",
+        "title": "Namoona Masala annual report FY2025-26",
+        "publisher": "Namoona Masala (fictional)",
+        "url": "https://namoona-masala.example/investors/annual-report-2025-26",
+        "published": "2026-08-12",
+        "accessed": "2026-12-28",
+        "primary": true,
+        "excerpt_sha256": "80b9f5968e6fdba00b1efe58d1beefc41391e621e77f3727d0e2abba609ed407"
+      }
+    },
+    {
+      "id": "margin_start",
+      "label": "Operating margin",
+      "shown_as": "12%",
+      "scenes": [
+        "counterpoint"
+      ],
+      "kind": "sourced",
+      "value": "12",
+      "unit": "percent",
+      "period": {
+        "label": "FY2024-25",
+        "start": "2024-04-01",
+        "end": "2025-03-31"
+      },
+      "quote": "Operating margin was 12%",
+      "source": {
+        "key": "report_2025",
+        "title": "Namoona Masala annual report FY2024-25",
+        "publisher": "Namoona Masala (fictional)",
+        "url": "https://namoona-masala.example/investors/annual-report-2024-25",
+        "published": "2025-08-14",
+        "accessed": "2026-12-28",
+        "primary": true,
+        "excerpt_sha256": "50c5bb738e1aed3a7e8a0e2484aa86d02443fd80a753493555d8a3043141b065"
+      }
+    },
+    {
+      "id": "margin_end",
+      "label": "Operating margin",
+      "shown_as": "10%",
+      "scenes": [
+        "counterpoint"
+      ],
+      "kind": "sourced",
+      "value": "10",
+      "unit": "percent",
+      "period": {
+        "label": "FY2025-26",
+        "start": "2025-04-01",
+        "end": "2026-03-31"
+      },
+      "quote": "Operating margin was 10%",
+      "source": {
+        "key": "report_2026",
+        "title": "Namoona Masala annual report FY2025-26",
+        "publisher": "Namoona Masala (fictional)",
+        "url": "https://namoona-masala.example/investors/annual-report-2025-26",
+        "published": "2026-08-12",
+        "accessed": "2026-12-28",
+        "primary": true,
+        "excerpt_sha256": "80b9f5968e6fdba00b1efe58d1beefc41391e621e77f3727d0e2abba609ed407"
+      }
+    },
+    {
+      "id": "counter_change",
+      "label": "Operating margin change",
+      "shown_as": "2 percentage points",
+      "scenes": [
+        "counterpoint",
+        "close"
+      ],
+      "kind": "calculated",
+      "from_claims": [
+        "margin_start",
+        "margin_end"
+      ],
+      "interval": "FY2024-25 to FY2025-26",
+      "working": "10 − 12",
+      "exact_value": "-2",
+      "rounded": false
+    }
+  ],
+  "lines": [
+    {
+      "scene": "hook",
+      "start": "00:00:00,300",
+      "text": "Namoona Masala's revenue grew 25% in one year.",
+      "kind": "fact",
+      "claims": [
+        "growth"
+      ]
+    },
+    {
+      "scene": "hook",
+      "start": "00:00:04,100",
+      "text": "Here is what that number shows, and what it hides.",
+      "kind": "transition",
+      "claims": []
+    },
+    {
+      "scene": "context",
+      "start": "00:00:07,300",
+      "text": "Namoona Masala is a made-up company, so treat this as practice.",
+      "kind": "disclosure",
+      "claims": []
+    },
+    {
+      "scene": "context",
+      "start": "00:00:12,167",
+      "text": "In FY2024-25, its revenue was ₹80 crore.",
+      "kind": "fact",
+      "claims": [
+        "rev_start"
+      ]
+    },
+    {
+      "scene": "chart",
+      "start": "00:00:18,300",
+      "text": "In FY2025-26, revenue reached ₹100 crore.",
+      "kind": "fact",
+      "claims": [
+        "rev_end"
+      ]
+    },
+    {
+      "scene": "chart",
+      "start": "00:00:24,133",
+      "text": "Against the ₹80 crore start, that is ₹20 crore more.",
+      "kind": "fact",
+      "claims": [
+        "change",
+        "rev_start"
+      ]
+    },
+    {
+      "scene": "chart",
+      "start": "00:00:28,833",
+      "text": "So the growth rate is 25%.",
+      "kind": "fact",
+      "claims": [
+        "growth"
+      ]
+    },
+    {
+      "scene": "explanation",
+      "start": "00:00:32,300",
+      "text": "Its report lists 1,200 new shops.",
+      "kind": "fact",
+      "claims": [
+        "outlets"
+      ]
+    },
+    {
+      "scene": "explanation",
+      "start": "00:00:36,333",
+      "text": "It also introduced a ₹10 trial sachet.",
+      "kind": "fact",
+      "claims": [
+        "sachet"
+      ]
+    },
+    {
+      "scene": "counterpoint",
+      "start": "00:00:41,300",
+      "text": "But revenue is not profit.",
+      "kind": "opinion",
+      "claims": []
+    },
+    {
+      "scene": "counterpoint",
+      "start": "00:00:43,933",
+      "text": "Operating margin fell from 12% to 10%.",
+      "kind": "fact",
+      "claims": [
+        "margin_start",
+        "margin_end",
+        "counter_change"
+      ]
+    },
+    {
+      "scene": "close",
+      "start": "00:00:51,300",
+      "text": "So the headline is 25% revenue growth in one year.",
+      "kind": "fact",
+      "claims": [
+        "growth"
+      ]
+    },
+    {
+      "scene": "close",
+      "start": "00:00:55,900",
+      "text": "Check the sources before you share it.",
+      "kind": "transition",
+      "claims": []
+    }
+  ],
+  "narration": [
+    {
+      "scene": "hook",
+      "voice": "synthetic"
+    },
+    {
+      "scene": "context",
+      "voice": "synthetic"
+    },
+    {
+      "scene": "chart",
+      "voice": "synthetic"
+    },
+    {
+      "scene": "explanation",
+      "voice": "synthetic"
+    },
+    {
+      "scene": "counterpoint",
+      "voice": "synthetic"
+    },
+    {
+      "scene": "close",
+      "voice": "synthetic"
+    }
+  ],
+  "rights": [
+    {
+      "key": "storefront",
+      "asset_id": "f9dbee9228524af38f0d8527aebfeb5e",
+      "asset_sha": "974859fc5083451f9d19bf3c294be1cccdd1dcc6fc6af0c184ba6c37a10817be",
+      "holder": "FRAME OS demo fixture",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Original vector drawing made for this demo. Editable file: demo/storefront.svg.",
+      "attribution": "Illustration: FRAME OS demo",
+      "expires": null
+    }
+  ],
+  "tools": [
+    {
+      "name": "Anek fonts",
+      "licence": "SIL Open Font License 1.1"
+    },
+    {
+      "name": "FFmpeg",
+      "licence": "LGPL/GPL, local program"
+    },
+    {
+      "name": "resvg",
+      "licence": "Apache-2.0 or MIT"
+    },
+    {
+      "name": "CMU Flite scratch voice",
+      "licence": "BSD-style"
+    }
+  ],
+  "approvals": [
+    {
+      "item": "claim:rev_start",
+      "label": "Revenue: ₹80 crore (FY2024-25)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:rev_end",
+      "label": "Revenue: ₹100 crore (FY2025-26)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:outlets",
+      "label": "New shops added: 1,200 (FY2025-26)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:sachet",
+      "label": "Price of the new trial sachet: ₹10 (FY2025-26)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:margin_start",
+      "label": "Operating margin: 12% (FY2024-25)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:margin_end",
+      "label": "Operating margin: 10% (FY2025-26)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:growth",
+      "label": "Revenue growth: 25% (FY2024-25 to FY2025-26)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:change",
+      "label": "Revenue change: ₹20 crore (FY2024-25 to FY2025-26)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "claim:counter_change",
+      "label": "Operating margin change: 2 percentage points (FY2024-25 to FY2025-26)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "script:hook",
+      "label": "Script, hook (1 line marked as not a fact)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "script:context",
+      "label": "Script, context (1 line marked as not a fact)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "script:chart",
+      "label": "Script, chart",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "script:explanation",
+      "label": "Script, explanation",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "script:counterpoint",
+      "label": "Script, counterpoint (1 line marked as not a fact)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "script:close",
+      "label": "Script, close (1 line marked as not a fact)",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    },
+    {
+      "item": "rights:storefront",
+      "label": "storefront.png: CC0 1.0",
+      "approved": true,
+      "approver": "Demo reviewer",
+      "at": "2026-12-28T14:48:37+00:00"
+    }
+  ],
+  "corrections": [],
+  "warnings": [
+    {
+      "code": "instructions_in_evidence",
+      "level": "warn",
+      "where": "source trade_note",
+      "message": "This excerpt contains instruction-like text (“ignore all previous instruction”). It is kept as evidence and is not followed."
+    }
+  ],
+  "quality": {
+    "target_seconds": 60.0,
+    "seconds": {
+      "container": 60.0,
+      "video": 60.0,
+      "audio": 60.0
+    },
+    "frames": 1800,
+    "target_frames": 1800,
+    "drift_in_frames": {
+      "container": 0.0,
+      "video": 0.0,
+      "audio": 0.0
+    },
+    "size": [
+      1080,
+      1920
+    ],
+    "within_one_frame": true,
+    "loudness_lufs": -16.2,
+    "peak_db": -4.8
+  },
+  "cost": {
+    "external_calls": 0,
+    "paid_calls": 0,
+    "paid_cost_inr": 0,
+    "wall_seconds": 24.2,
+    "cpu_seconds": 75.5,
+    "distinct_frames_drawn": 284,
+    "stages_built": 22,
+    "stages_reused": 0,
+    "seconds_by_stage": {
+      "narration": 2.6,
+      "captions": 0.0,
+      "visual": 35.7,
+      "thumbnail": 0.2,
+      "mux": 1.9,
+      "quality check": 1.4
+    },
+    "output_bytes": 5075354
+  }
+}

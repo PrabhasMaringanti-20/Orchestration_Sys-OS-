@@ -1,0 +1,268 @@
+{
+ "permission": {
+  "basis": "synthetic_fixture",
+  "granted_by": "FRAME OS demo fixture",
+  "note": "Invented numbers. Not real channels."
+ },
+ "retrieved_at": "2026-12-20T06:00:00Z",
+ "items": [
+  {
+   "kind": "youtube#video",
+   "id": "fixture0001",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 1",
+    "publishedAt": "2026-12-17T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "4100"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0002",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 2",
+    "publishedAt": "2026-12-15T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "5200"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0003",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 3",
+    "publishedAt": "2026-12-14T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "3900"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0004",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 4",
+    "publishedAt": "2026-12-06T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "9000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0005",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 5",
+    "publishedAt": "2026-11-30T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "12500"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0006",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 6",
+    "publishedAt": "2026-11-24T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "11000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0007",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 7",
+    "publishedAt": "2026-11-21T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "8000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0008",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 8",
+    "publishedAt": "2026-10-21T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "21000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0009",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 9",
+    "publishedAt": "2026-10-06T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "30500"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0010",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 10",
+    "publishedAt": "2026-09-26T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "26000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0011",
+   "snippet": {
+    "channelId": "UCfixtureA",
+    "channelTitle": "Fixture Channel A",
+    "title": "Synthetic video 11",
+    "publishedAt": "2025-11-15T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "310000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0012",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 12",
+    "publishedAt": "2026-12-16T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "2500"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0013",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 13",
+    "publishedAt": "2026-12-08T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "14000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0014",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 14",
+    "publishedAt": "2026-12-02T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "16500"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0015",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 15",
+    "publishedAt": "2026-11-25T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "15200"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0016",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 16",
+    "publishedAt": "2026-11-05T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "18000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0017",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 17",
+    "publishedAt": "2026-10-15T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "17500"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0018",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 18",
+    "publishedAt": "2026-10-01T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "19900"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0019",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video 19",
+    "publishedAt": "2026-06-03T04:00:00Z"
+   },
+   "statistics": {
+    "viewCount": "64000"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "id": "fixture0099",
+   "snippet": {
+    "channelId": "UCfixtureB",
+    "channelTitle": "Fixture Channel B",
+    "title": "Synthetic video with hidden views",
+    "publishedAt": "2026-12-10T06:00:00Z"
+   },
+   "statistics": {}
+  }
+ ]
+}

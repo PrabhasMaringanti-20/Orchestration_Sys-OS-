@@ -1,0 +1,397 @@
+{
+ "$defs": {
+  "FactIn": {
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "pattern": "^[a-z][a-z0-9_]{0,39}$",
+     "title": "Key",
+     "type": "string"
+    },
+    "label": {
+     "maxLength": 60,
+     "minLength": 1,
+     "title": "Label",
+     "type": "string"
+    },
+    "value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Value"
+    },
+    "unit": {
+     "default": "count",
+     "enum": [
+      "INR_crore",
+      "INR_lakh",
+      "INR",
+      "percent",
+      "count"
+     ],
+     "title": "Unit",
+     "type": "string"
+    },
+    "period": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Period"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "source": {
+     "anyOf": [
+      {
+       "pattern": "^[a-z][a-z0-9_]{0,39}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Source"
+    },
+    "quote": {
+     "anyOf": [
+      {
+       "maxLength": 600,
+       "minLength": 0,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Quote"
+    },
+    "use": {
+     "default": "context",
+     "enum": [
+      "comparison_from",
+      "comparison_to",
+      "driver",
+      "counterpoint",
+      "context"
+     ],
+     "title": "Use",
+     "type": "string"
+    },
+    "sentence": {
+     "anyOf": [
+      {
+       "maxLength": 220,
+       "minLength": 0,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Sentence"
+    }
+   },
+   "required": [
+    "key",
+    "label"
+   ],
+   "title": "FactIn",
+   "type": "object"
+  },
+  "Period": {
+   "additionalProperties": false,
+   "properties": {
+    "label": {
+     "maxLength": 40,
+     "minLength": 1,
+     "title": "Label",
+     "type": "string"
+    },
+    "start": {
+     "format": "date",
+     "title": "Start",
+     "type": "string"
+    },
+    "end": {
+     "format": "date",
+     "title": "End",
+     "type": "string"
+    }
+   },
+   "required": [
+    "label",
+    "start",
+    "end"
+   ],
+   "title": "Period",
+   "type": "object"
+  },
+  "RightIn": {
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "pattern": "^[a-z][a-z0-9_]{0,39}$",
+     "title": "Key",
+     "type": "string"
+    },
+    "asset_id": {
+     "maxLength": 64,
+     "minLength": 1,
+     "title": "Asset Id",
+     "type": "string"
+    },
+    "holder": {
+     "default": "",
+     "maxLength": 120,
+     "minLength": 0,
+     "title": "Holder",
+     "type": "string"
+    },
+    "licence": {
+     "default": "",
+     "maxLength": 120,
+     "minLength": 0,
+     "title": "Licence",
+     "type": "string"
+    },
+    "licence_url": {
+     "default": "",
+     "maxLength": 600,
+     "minLength": 0,
+     "title": "Licence Url",
+     "type": "string"
+    },
+    "evidence": {
+     "default": "",
+     "maxLength": 600,
+     "minLength": 0,
+     "title": "Evidence",
+     "type": "string"
+    },
+    "attribution": {
+     "default": "",
+     "maxLength": 80,
+     "minLength": 0,
+     "title": "Attribution",
+     "type": "string"
+    },
+    "allows_commercial": {
+     "default": false,
+     "title": "Allows Commercial",
+     "type": "boolean"
+    },
+    "allows_derivatives": {
+     "default": false,
+     "title": "Allows Derivatives",
+     "type": "boolean"
+    },
+    "expires": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Expires"
+    }
+   },
+   "required": [
+    "key",
+    "asset_id"
+   ],
+   "title": "RightIn",
+   "type": "object"
+  },
+  "SourceIn": {
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "pattern": "^[a-z][a-z0-9_]{0,39}$",
+     "title": "Key",
+     "type": "string"
+    },
+    "title": {
+     "maxLength": 120,
+     "minLength": 1,
+     "title": "Title",
+     "type": "string"
+    },
+    "publisher": {
+     "default": "",
+     "maxLength": 120,
+     "minLength": 0,
+     "title": "Publisher",
+     "type": "string"
+    },
+    "url": {
+     "maxLength": 600,
+     "minLength": 1,
+     "title": "Url",
+     "type": "string"
+    },
+    "published": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Published"
+    },
+    "accessed": {
+     "anyOf": [
+      {
+       "format": "date",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Accessed"
+    },
+    "primary": {
+     "default": false,
+     "title": "Primary",
+     "type": "boolean"
+    },
+    "excerpt": {
+     "default": "",
+     "maxLength": 8000,
+     "title": "Excerpt",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "title",
+    "url"
+   ],
+   "title": "SourceIn",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "title": {
+   "maxLength": 120,
+   "minLength": 1,
+   "title": "Title",
+   "type": "string"
+  },
+  "topic": {
+   "maxLength": 200,
+   "minLength": 1,
+   "title": "Topic",
+   "type": "string"
+  },
+  "subject": {
+   "maxLength": 40,
+   "minLength": 1,
+   "title": "Subject",
+   "type": "string"
+  },
+  "metric": {
+   "default": "revenue",
+   "maxLength": 30,
+   "minLength": 1,
+   "title": "Metric",
+   "type": "string"
+  },
+  "language": {
+   "default": "en",
+   "enum": [
+    "en",
+    "hi",
+    "te",
+    "ta"
+   ],
+   "title": "Language",
+   "type": "string"
+  },
+  "fictional": {
+   "default": false,
+   "title": "Fictional",
+   "type": "boolean"
+  },
+  "allow_synthetic_voice": {
+   "default": false,
+   "title": "Allow Synthetic Voice",
+   "type": "boolean"
+  },
+  "script_adapter": {
+   "default": "mock",
+   "maxLength": 40,
+   "minLength": 1,
+   "title": "Script Adapter",
+   "type": "string"
+  },
+  "sources": {
+   "items": {
+    "$ref": "#/$defs/SourceIn"
+   },
+   "maxItems": 20,
+   "title": "Sources",
+   "type": "array"
+  },
+  "facts": {
+   "items": {
+    "$ref": "#/$defs/FactIn"
+   },
+   "maxItems": 30,
+   "minItems": 2,
+   "title": "Facts",
+   "type": "array"
+  },
+  "rights": {
+   "items": {
+    "$ref": "#/$defs/RightIn"
+   },
+   "maxItems": 30,
+   "title": "Rights",
+   "type": "array"
+  },
+  "asset_ids": {
+   "items": {
+    "maxLength": 64,
+    "minLength": 1,
+    "type": "string"
+   },
+   "maxItems": 6,
+   "title": "Asset Ids",
+   "type": "array"
+  }
+ },
+ "required": [
+  "title",
+  "topic",
+  "subject",
+  "facts"
+ ],
+ "title": "StoryboardIn",
+ "type": "object"
+}

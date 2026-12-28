@@ -1,0 +1,110 @@
+{
+  "permission": {
+    "basis": "synthetic_fixture",
+    "granted_by": "FRAME OS demo fixture",
+    "note": "Invented numbers. Not real channels."
+  },
+  "retrieved_at": "2026-12-20T06:00:00+00:00",
+  "videos_used": 19,
+  "skipped": {
+    "no view count": 1
+  },
+  "rows": [
+    {
+      "age": "0 to 7 days",
+      "channels": [
+        {
+          "channel_id": "UCfixtureA",
+          "channel": "Fixture Channel A",
+          "videos": 3,
+          "median_views": 4100
+        },
+        {
+          "channel_id": "UCfixtureB",
+          "channel": "Fixture Channel B",
+          "videos": 1,
+          "median_views": null
+        }
+      ],
+      "comparable": false
+    },
+    {
+      "age": "8 to 30 days",
+      "channels": [
+        {
+          "channel_id": "UCfixtureA",
+          "channel": "Fixture Channel A",
+          "videos": 4,
+          "median_views": 10000.0
+        },
+        {
+          "channel_id": "UCfixtureB",
+          "channel": "Fixture Channel B",
+          "videos": 3,
+          "median_views": 15200
+        }
+      ],
+      "comparable": true
+    },
+    {
+      "age": "31 to 90 days",
+      "channels": [
+        {
+          "channel_id": "UCfixtureA",
+          "channel": "Fixture Channel A",
+          "videos": 3,
+          "median_views": 26000
+        },
+        {
+          "channel_id": "UCfixtureB",
+          "channel": "Fixture Channel B",
+          "videos": 3,
+          "median_views": 18000
+        }
+      ],
+      "comparable": true
+    },
+    {
+      "age": "91 to 365 days",
+      "channels": [
+        {
+          "channel_id": "UCfixtureA",
+          "channel": "Fixture Channel A",
+          "videos": 0,
+          "median_views": null
+        },
+        {
+          "channel_id": "UCfixtureB",
+          "channel": "Fixture Channel B",
+          "videos": 1,
+          "median_views": null
+        }
+      ],
+      "comparable": false
+    },
+    {
+      "age": "Over 365 days",
+      "channels": [
+        {
+          "channel_id": "UCfixtureA",
+          "channel": "Fixture Channel A",
+          "videos": 1,
+          "median_views": null
+        },
+        {
+          "channel_id": "UCfixtureB",
+          "channel": "Fixture Channel B",
+          "videos": 0,
+          "median_views": null
+        }
+      ],
+      "comparable": false
+    }
+  ],
+  "notes": [
+    "A median needs at least 3 videos in the age band.",
+    "Views are totals at export time. Shorts and long videos are not separated."
+  ],
+  "stale": false,
+  "id": "4ce387e0eaa746a7ac78425182bc3f55"
+}

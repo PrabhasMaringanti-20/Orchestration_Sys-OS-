@@ -1,0 +1,14 @@
+﻿scene,line,kind,claim_ids,start_frame,end_frame,start,end,scene_start,scene_end,narration,timing_basis,text
+hook,1,fact,growth,9,113,"00:00:00,300","00:00:03,767","00:00:00,000","00:00:07,000",synthetic,measured per sentence,Namoona Masala's revenue grew 25% in one year.
+hook,2,transition,,123,198,"00:00:04,100","00:00:06,600","00:00:00,000","00:00:07,000",synthetic,measured per sentence,"Here is what that number shows, and what it hides."
+context,1,disclosure,,219,347,"00:00:07,300","00:00:11,567","00:00:07,000","00:00:18,000",synthetic,measured per sentence,"Namoona Masala is a made-up company, so treat this as practice."
+context,2,fact,rev_start,365,521,"00:00:12,167","00:00:17,367","00:00:07,000","00:00:18,000",synthetic,measured per sentence,"In FY2024-25, its revenue was ₹80 crore."
+chart,1,fact,rev_end,549,711,"00:00:18,300","00:00:23,700","00:00:18,000","00:00:32,000",synthetic,measured per sentence,"In FY2025-26, revenue reached ₹100 crore."
+chart,2,fact,change rev_start,724,852,"00:00:24,133","00:00:28,400","00:00:18,000","00:00:32,000",synthetic,measured per sentence,"Against the ₹80 crore start, that is ₹20 crore more."
+chart,3,fact,growth,865,946,"00:00:28,833","00:00:31,533","00:00:18,000","00:00:32,000",synthetic,measured per sentence,So the growth rate is 25%.
+explanation,1,fact,outlets,969,1068,"00:00:32,300","00:00:35,600","00:00:32,000","00:00:41,000",synthetic,measured per sentence,"Its report lists 1,200 new shops."
+explanation,2,fact,sachet,1090,1179,"00:00:36,333","00:00:39,300","00:00:32,000","00:00:41,000",synthetic,measured per sentence,It also introduced a ₹10 trial sachet.
+counterpoint,1,opinion,,1239,1296,"00:00:41,300","00:00:43,200","00:00:41,000","00:00:51,000",synthetic,measured per sentence,But revenue is not profit.
+counterpoint,2,fact,margin_start margin_end counter_change,1318,1433,"00:00:43,933","00:00:47,767","00:00:41,000","00:00:51,000",synthetic,measured per sentence,Operating margin fell from 12% to 10%.
+close,1,fact,growth,1539,1655,"00:00:51,300","00:00:55,167","00:00:51,000","00:01:00,000",synthetic,measured per sentence,So the headline is 25% revenue growth in one year.
+close,2,transition,,1677,1743,"00:00:55,900","00:00:58,100","00:00:51,000","00:01:00,000",synthetic,measured per sentence,Check the sources before you share it.

@@ -1,0 +1,15 @@
+{
+  "value": 96,
+  "quote": "Revenue from operations for the year ended 31 March 2026 is restated to ₹96 crore",
+  "reason": "Company restated its revenue",
+  "new_source": {
+    "key": "restatement_2026",
+    "title": "Namoona Masala restated results FY2025-26",
+    "publisher": "Namoona Masala (fictional)",
+    "url": "https://namoona-masala.example/investors/restatement-2025-26",
+    "published": "2026-11-20",
+    "accessed": "2026-12-28",
+    "primary": true,
+    "excerpt": "Revenue from operations for the year ended 31 March 2026 is restated to ₹96 crore. All other figures are unchanged."
+  }
+}
