@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-om-signature="off" data-composition-variables='[
+  {"id":"from","type":"number","label":"Sales before (₹ crore)","default":80},
+  {"id":"to","type":"number","label":"Sales after (₹ crore)","default":100},
+  {"id":"fromYear","type":"string","label":"First year","default":"FY2024-25"},
+  {"id":"toYear","type":"string","label":"Second year","default":"FY2025-26"},
+  {"id":"paper","type":"color","label":"Ground","default":"#eceae4"},
+  {"id":"ink","type":"color","label":"Ink","default":"#24231f"},
+  {"id":"accent","type":"color","label":"Accent","default":"#a8772b"}
+]'>
+<head><meta charset="utf-8"><title>One Shape</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/calm-tech.mp3","name":"calm-tech","start":5.1,"bpm":100,"confidence":0.749,"usable":true,"looped":false,"duration":20.4,"beats":[0.597,1.197,1.797,2.397,2.997,3.597,4.197,4.797,5.397,5.997,6.597,7.197,7.797,8.397,8.997,9.597,10.197,10.797,11.397,11.997,12.597,13.197,13.797,14.397,14.997,15.597,16.197,16.797,17.397,17.997,18.597,19.197,19.797,20.397,20.997,21.597,22.197,22.797,23.397,23.997,24.597,25.197,25.797,26.397,26.997,27.597,28.197,28.797,29.397,29.997],"downbeats":[2.397,4.797,7.197,9.597,11.997,14.397,16.797,19.197,21.597,23.997,26.397,28.797],"sections":[{"start":0,"end":2.397,"energy":0.832},{"start":2.397,"end":7.197,"energy":0.643},{"start":7.197,"end":50.397,"energy":1}],"drops":[]}</script>
+<script src="vendor/gsap.min.js"></script><script src="vendor/om.js"></script><script src="vendor/glyphs.js"></script><script src="vendor/kit.js"></script>
+<style>html,body{margin:0;overflow:hidden}#film{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper)}svg{position:absolute;inset:0;display:block}</style></head>
+<body><div id="film" data-composition-id="film" data-width="1080" data-height="1920" data-fps="60">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="20.4" data-track-index="8" data-volume="1"></audio>
+<svg id="v" width="1080" height="1920" viewBox="0 0 1080 1920" data-om-id="film-art"></svg></div>
+<script>
+/* One accent-coloured piece, the extra ₹20 crore, stays on screen and becomes every later idea. */
+const V = OM.vars(), { el, type, put, k, mix, seg, rnd, E, clamp } = K, svg = document.getElementById('v');
+const B = n => n * .6, D = B(34), I = V.ink, A = V.accent, Q = '#d3cfc5', S = '#6b675e', pct = Math.round((V.to / V.from - 1) * 1000) / 10;
+OM.music({ src: 'assets/music/calm-tech.mp3', start: 5.1, bpm: 100, sfx: -13 });
+const tl = gsap.timeline({ paused: true }); [['before', 0], ['after', 4], ['growth', 10], ['shops', 16], ['margin', 21], ['end', 29]].forEach(([n, t]) => tl.addLabel('scene:' + n, B(t)));
+const BY = 1480, H = 900, h1 = H * V.from / V.to, W = 96, X1 = 380, X2 = 700;
+const art = el('g', {}, svg), rect = (f) => el('rect', { fill: f, x: 0, y: 0, width: 1, height: 1 }, art), box = (e, x, y, w, h, o = 1, r = 0) => { const a = { x: x - w / 2, y, width: Math.max(w, .01), height: Math.max(h, .01), opacity: o, rx: r }; for (const q in a) e.setAttribute(q, a[q]); };
+const base = rect(I), b1 = rect(I), b2 = rect(I), level = rect(I);
+const word = (s, cap, fill = I, w = '800') => type(el('g', {}, svg), s, { cap, fill, weight: w }).parentNode;
+const v1 = word('₹' + V.from + ' crore', 38), v2 = word('₹' + V.to + ' crore', 38), y1 = word(V.fromYear, 26, S, '500'), y2 = word(V.toYear, 26, S, '500'), ttl = word('Yearly sales', 34, S, '500');
+for (const e of [v1, v2, y1, y2]) art.appendChild(e);
+const gro = word('+' + pct + '%', 150), groS = word('more sales in one year', 32, S, '500');
+const N = 1200, dots = Array.from({ length: N }, (_, i) => { const e = el('rect', { fill: A }, art), c = i % 30, r = Math.floor(i / 30), bc = Math.floor(c / 3), br = Math.floor(r / 4); e.p = { c, r, cell: br * 10 + bc, bc, br, lead: c % 3 === 1 && r % 4 === 1 }; return e; });
+const piece = rect(A);
+const sh = word('1,200', 120), shS = word('new shops', 40, S, '500'), key = word('One dot, one shop', 26, S, '500');
+const mT = word('Of every ₹100 sold', 40), m12 = word('₹12 left', 78, A), m10 = word('₹10 left', 78, A), m12y = word('Operating profit, ' + V.fromYear, 28, S, '500'), m10y = word('Operating profit, ' + V.toYear, 28, S, '500');
+const e1 = word('Sales up ' + pct + '%', 62), e2 = word('Margin 12% to 10%', 62, A), src = word('Source: annual reports ' + V.fromYear + ' and ' + V.toYear, 23, S, '500'), tag = word('Fictional company · demo numbers', 23, S, '500');
+tag.insertBefore(el('rect', { x: -300, y: -30, width: 600, height: 60, rx: 30, fill: V.paper, opacity: .94 }), tag.firstChild);
+OM.sfx('whoosh', B(4), { gain: .4 }); OM.sfx('pop', B(8)); OM.sfx('thud', B(12)); OM.sfx('whoosh', B(16), { gain: .5 }); OM.sfx('whoosh', B(21), { gain: .5 }); OM.sfx('pop', B(26)); OM.sfx('pop', B(26.5)); OM.sfx('thud', B(30));
+const say = (e, t, a, z, y, x = 540) => { const i = k(t, B(a), .7), o = k(t, B(z) - .35, .35, 'out'); put(e, { x, y: y + 34 * (1 - i) - 24 * o, o: Math.min(seg(t, B(a), .35), 1 - o) }); };
+// one camera over the artwork: [time, x, y, zoom, ease]
+const cam = [[0, 440, 1010, 6.2], [B(3.2), 540, 960, 1, 'expo'], [B(4), 540, 960, 1.02, 'lin'], [B(6.6), 560, 900, 1.12, 'io'], [B(7.6), 560, 900, 1.13, 'lin'], [B(9.2), 660, 720, 2.1, 'io'], [B(10), 660, 716, 2.16, 'lin'], [B(12), 540, 960, 1, 'io'], [B(15.6), 540, 1000, 1.14, 'lin'], [B(16.6), 540, 1010, 4.2, 'io'], [B(19), 540, 960, 1, 'io'], [B(21), 540, 960, 1.05, 'lin'], [B(22.6), 540, 960, .98, 'io'], [B(25), 540, 960, 1.02, 'lin'], [B(26), 680, 1240, 1.75, 'io'], [B(28.4), 690, 1250, 1.85, 'lin'], [B(29.8), 540, 960, 1, 'io'], [D, 540, 960, 1.03, 'lin']];
+const camAt = i => cam.map(c => [c[0], c[i], c[4]]), cX = camAt(1), cYY = camAt(2), cZ = camAt(3).map(c => [c[0], Math.log(c[1]), c[2]]);
+OM.clock(tl, t => {
+  const zoom = Math.exp(K.track(t, cZ)); art.setAttribute('transform', `translate(540 960) scale(${zoom}) translate(${-K.track(t, cX)} ${-K.track(t, cYY)})`);
+  const g1 = mix(.55, 1, k(t, 0, 1.3)), g2 = k(t, B(4), 1.5, 'io'), out = k(t, B(10) - .1, .8, 'io'), live = t < B(12);
+  box(base, 540, BY, mix(200, 620, k(t, 0, 1.2)), 3, live ? 1 - out : 0); box(b1, X1, BY - h1 * g1 * (1 - out), W, h1 * g1 * (1 - out), live ? 1 : 0); const hh = H * g2; box(b2, X2, BY - Math.min(hh, h1) * (1 - out), W, Math.min(hh, h1) * (1 - out), live && hh > .5 ? 1 : 0);
+  const lv = k(t, B(8), .7, 'io'); box(level, X1 + (X2 - X1) * lv / 2, BY - h1 - 1.5, (X2 - X1) * lv, 3, live ? lv * (1 - out) : 0);
+  // the accent piece: top of the second bar, then a tile, then 1,200 dots
+  const ph = Math.max(0, hh - h1), m = k(t, B(10) + .1, 1.0, 'io'), PW = mix(W, 300, m), PH = mix(ph, 400, m), PX = mix(X2, 540, m), PY = mix(BY - h1 - ph, 860, m) - 10 * seg(t, B(12), B(4)) * 2;
+  box(piece, PX, PY, PW, PH, ph > .5 && t < B(16) ? 1 : 0);
+  say(ttl, t, 2, 8, 330); say(v1, t, 1.4, 9.8, BY - h1 - 60, X1); say(y1, t, 1.8, 10, BY + 56, X1); say(v2, t, 6.6, 10, BY - H - 60, X2); say(y2, t, 5, 10, BY + 56, X2);
+  say(gro, t, 11.6, 15.7, 420); say(groS, t, 12.4, 15.7, 570);
+  const on = t >= B(16) && t < B(31), sp = k(t, B(16), 1.3, 'io');
+  for (const d of dots) { d.style.display = on ? '' : 'none'; if (!on) continue; const p = d.p, wv = (p.c / 30 + p.r / 40) * .35, s = k(t, B(16) + wv * .6, 1.1, 'io');
+    const ax = 540 - 150 + (p.c + .5) * 10, ay = PY + (p.r + .5) * 10, bx = 540 + (p.c - 14.5) * 25, by = 1070 + (p.r - 19.5) * 25 ; let x = mix(ax, bx, s), y = mix(ay, by, s), z = mix(10.2, 9 * (1 + .75 * Math.max(0, Math.sin(t * 4.2 - (p.c + p.r) * .16)) * k(t, B(17.5), .8, 'io')), s), rr = z / 2 * s, f = A, o = 1;
+    const q = k(t, B(21) + (p.bc + p.br) * .025, 1.0, 'io'); if (q > 0) { const cx = 540 + (p.bc - 4.5) * 74, cy = 1000 + (p.br - 4.5) * 74; x = mix(x, cx, q); y = mix(y, cy, q); z = mix(z, p.lead ? 44 : 9, q); rr = z / 2; if (!p.lead && q >= 1) { d.style.display = 'none'; continue; }
+      const kept = p.cell >= 88, gone = p.cell === 88 || p.cell === 89; f = q > .45 && !kept ? Q : A; if (gone && t >= B(26 + (p.cell - 88) * .5)) { const u = k(t, B(26 + (p.cell - 88) * .5), .5); f = Q; z *= 1 + .5 * Math.sin(u * Math.PI) * (1 - u); rr = z / 2; }
+      const L = k(t, B(29) - .1, .9, 'io'); if (L > 0) { if (p.cell >= 90) { x = mix(x, 540 + (p.bc - 4.5) * 40, L); y = mix(y, 960, L); z = mix(z, 41, L); rr = mix(22, 0, L); const th = k(t, B(30) - .1, .6, 'io'); d.setAttribute('height', mix(z, 6, th)); o = 1; d._h = mix(z, 6, th); } else o = 1 - Math.min(1, L * 2.2); } }
+    const hgt = t >= B(29) - .1 && p.cell >= 90 && d._h ? d._h : z; d.setAttribute('x', x - z / 2); d.setAttribute('y', y - hgt / 2); d.setAttribute('width', z); d.setAttribute('height', hgt); d.setAttribute('rx', Math.min(rr, hgt / 2)); d.setAttribute('fill', f); d.setAttribute('opacity', o); }
+  if (t >= B(31)) box(piece, 540, 957, t < B(31.8) ? mix(401, 1300, k(t, B(31), B(.8), 'io')) : mix(1300, 620, k(t, B(31.8), 1.1, 'io')), 6, 1);
+  say(sh, t, 18, 21.2, 300); say(shS, t, 18.3, 21.2, 430); say(key, t, 18.8, 21.2, 1690);
+  say(mT, t, 22, 25.3, 470); say(m12, t, 23.5, 26.4, 1500); say(m12y, t, 23.8, 26.4, 1610); say(m10, t, 26.5, 29, 1500); say(m10y, t, 26.5, 29, 1610);
+  say(e1, t, 30, 99, 860); say(e2, t, 31, 99, 1060); say(src, t, 32, 99, 1740); put(tag, { x: 540, y: 1812 });
+}, D);
+window.__timelines['film'] = tl;
+</script></body></html>

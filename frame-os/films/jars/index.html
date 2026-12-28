@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-om-signature="off" data-composition-variables='[
+  {"id":"from","type":"number","label":"Sales before (₹ crore)","default":80},
+  {"id":"to","type":"number","label":"Sales after (₹ crore)","default":100},
+  {"id":"fromYear","type":"string","label":"First year","default":"FY2024-25"},
+  {"id":"toYear","type":"string","label":"Second year","default":"FY2025-26"},
+  {"id":"back","type":"color","label":"Studio colour","default":"#dcd8cf"},
+  {"id":"spice","type":"color","label":"Turmeric","default":"#c08a34"},
+  {"id":"cream","type":"color","label":"Paper","default":"#f7f4ee"},
+  {"id":"dark","type":"color","label":"Dark","default":"#2b2925"}
+]'>
+<head><meta charset="utf-8"><title>Spice Studio</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/focus-minimal.mp3","name":"focus-minimal","start":7.83,"bpm":96.52,"confidence":0.853,"usable":true,"looped":false,"duration":22.268,"beats":[0.001,0.622,1.244,1.865,2.487,3.109,3.73,4.352,4.973,5.595,6.217,6.838,7.46,8.081,8.703,9.325,9.946,10.568,11.189,11.811,12.433,13.054,13.676,14.297,14.919,15.541,16.162,16.784,17.406,18.027,18.649,19.27,19.892,20.514,21.135,21.757,22.378,23,23.622,24.243,24.865,25.486,26.108,26.73,27.351,27.973,28.594,29.216,29.838,30.459,31.081,31.702],"downbeats":[0.001,2.487,4.973,7.46,9.946,12.433,14.919,17.406,19.892,22.378,24.865,27.351,29.838],"sections":[{"start":0,"end":99.458,"energy":0.99}],"drops":[]}</script>
+<script src="vendor/gsap.min.js"></script><script src="vendor/three.min.js"></script><script src="vendor/om.js"></script><script src="vendor/om-three.js"></script><script src="vendor/glyphs.js"></script><script src="vendor/kit.js"></script>
+<style>html,body{margin:0;overflow:hidden}#film{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--back)}canvas,svg{position:absolute;inset:0;width:1080px;height:1920px;display:block}</style></head>
+<body><div id="film" data-composition-id="film" data-width="1080" data-height="1920">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="22.268" data-track-index="8" data-volume="1"></audio>
+<canvas id="gl" width="1080" height="1920" data-om-id="studio"></canvas><svg id="v" viewBox="0 0 1080 1920" data-om-id="type"></svg></div>
+<script>
+const V = OM.vars(), { el, type, put, k, mix, seg, rnd, E, clamp } = K, svg = document.getElementById('v');
+const b = n => n * 180 / 97, D = b(12), pct = Math.round((V.to / V.from - 1) * 1000) / 10;
+OM.music({ src: 'assets/music/focus-minimal.mp3', start: 7.83, bpm: 97, sfx: -13 });
+const stage = OM3.stage(document.getElementById('gl'), { background: V.back, fov: 30, exposure: 1.02 });
+OM3.lights(stage, { span: 9 }); { const f = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: .2 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; stage.scene.add(f); }
+stage.scene.fog = new THREE.Fog(V.back, 95, 210);
+const mat = o => new THREE.MeshStandardMaterial(o), add = (m, p = stage.scene, sh = 1) => { m.castShadow = !!sh; m.receiveShadow = true; p.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const write = (g, s, x, y, cap, fill, w = '800') => { const F = GLYPHS[w], sc = cap / F.cap; let W = 0; for (const c of s) W += F.g[c][0]; g.save(); g.translate(x - W * sc / 2, y + cap / 2); g.scale(sc, -sc); g.fillStyle = fill; for (const c of s) { g.fill(new Path2D(F.g[c][1])); g.translate(F.g[c][0], 0); } g.restore(); };
+/* ground spice: speckled colour and a rough surface */
+const speck = canvasTex(1024, 1024, g => { g.fillStyle = V.spice; g.fillRect(0, 0, 1024, 1024); const r = rnd(3); for (let i = 0; i < 60000; i++) { g.fillStyle = ['#cb9a48', '#ab7727', '#c4913d', '#9d6b20', '#d3a65a'][Math.floor(r() * 5)]; g.globalAlpha = .55; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 2, 2 + r() * 2); } }); speck.wrapS = speck.wrapT = THREE.RepeatWrapping; speck.repeat.set(3, 2);
+const spice = mat({ map: speck, bumpMap: speck, bumpScale: 1.5, roughness: 1, color: '#fff' });
+const brass = mat({ color: '#efece5', metalness: 0, roughness: .6 }), glass = new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: .13, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false });
+const JX = 2.3, RI = 1.02, H100 = 3.2, BASE = .14, lvl = v => v / V.to * H100;           // spice height is proportional to sales, from zero
+function jar(x, year) {
+  const g = new THREE.Group(); g.position.x = x; stage.scene.add(g);
+  const pr = [[0, 0], [1.0, 0], [1.1, .08], [1.12, .2], [1.12, 3.45], [1.06, 3.66], [.9, 3.82], [.86, 3.9], [.86, 4.06]].map(p => new THREE.Vector2(...p));
+  const shell = add(new THREE.Mesh(new THREE.LatheGeometry(pr, 96), glass), g, 0); shell.renderOrder = 5;
+  add(new THREE.Mesh(new THREE.TorusGeometry(.87, .035, 16, 96), glass), g, 0).position.y = 4.06; g.children[1].rotation.x = Math.PI / 2;
+  const body = add(new THREE.Mesh(new THREE.CylinderGeometry(RI, RI, 1, 72, 1), spice), g);
+  const top = new THREE.PlaneGeometry(2, 2, 60, 60), p = top.attributes.position, r = rnd(x * 10 + 50); for (let i = 0; i < p.count; i++) { const u = p.getX(i), v = p.getY(i), m = Math.max(Math.abs(u), Math.abs(v)) || 1, q = m / (Math.hypot(u, v) || 1), X = u * q, Y = v * q, d = Math.hypot(X, Y); p.setXYZ(i, X * RI, Y * RI, .16 * Math.pow(Math.max(0, 1 - d), 1.4) + (d < .97 ? (r() - .5) * .022 : 0)); } top.computeVertexNormals(); top.rotateX(-Math.PI / 2);
+  const cap = add(new THREE.Mesh(top, spice), g);
+  const lid = new THREE.Group(); g.add(lid); add(new THREE.Mesh(new THREE.CylinderGeometry(.98, .98, .46, 96), brass), lid); for (let i = 0; i < 48; i++) { const a = i / 48 * 6.2832, m = add(new THREE.Mesh(new THREE.BoxGeometry(.03, .34, .03), brass), lid, 0); m.position.set(Math.cos(a) * .985, 0, Math.sin(a) * .985); m.rotation.y = -a; }
+  // a scale etched on the glass: the jar is the chart
+  const tex = canvasTex(1024, 1640, c => { c.clearRect(0, 0, 1024, 1640); for (let v = 0; v <= V.to; v += 20) { const y = 1600 - v / V.to * 1500; c.fillStyle = '#2b2925'; c.fillRect(120, y - 4, v % 40 ? 120 : 190, 8); if (v === V.from || v === V.to) write(c, '' + v, 400, y, 52, '#2b2925'); } });
+  const SH = H100 * 1640 / 1500, sc = new THREE.Mesh(new THREE.CylinderGeometry(1.135, 1.135, SH, 48, 1, true, -.62, 1.24), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: .95, depthWrite: false, toneMapped: false })); sc.position.y = BASE + SH / 2 - 40 / 1500 * H100; sc.renderOrder = 7; g.add(sc);
+  const lt = canvasTex(1024, 300, c => { c.fillStyle = V.cream; c.fillRect(0, 0, 1024, 300); write(c, year, 512, 150, 118, V.dark); });
+  const lab = new THREE.Mesh(new THREE.CylinderGeometry(1.145, 1.145, .5, 48, 1, true, -.86, 1.72), mat({ map: lt, roughness: .7 })); lab.position.y = .5; lab.renderOrder = 8; g.add(lab);
+  return { g, lid, set(h) { body.visible = cap.visible = h > .004; body.scale.y = Math.max(h, .001); body.position.y = BASE + h / 2; cap.position.y = BASE + h; } };
+}
+const jA = jar(-JX, V.fromYear), jB = jar(JX, V.toYear); jA.set(lvl(V.from));
+/* the pour */
+const N = 900, grains = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.022, 0), mat({ color: '#c4913d', roughness: 1 }), N); grains.frustumCulled = false; stage.scene.add(grains); const gr = rnd(21), gp = Array.from({ length: N }, () => [gr(), gr() * 6.2832, gr(), gr()]);
+const flow = add(new THREE.Mesh(new THREE.CylinderGeometry(.075, .05, 1, 20), spice));
+/* the line of last year's sales, carried across to the second jar */
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.14, .016, 16, 120), new THREE.MeshBasicMaterial({ color: '#2b2925', toneMapped: false })); ring.rotation.x = Math.PI / 2; ring.position.y = BASE + lvl(V.from); ring.renderOrder = 9; stage.scene.add(ring);
+/* 1,200 tins, one for each new shop */
+const COL = 30, ROW = 40, tb = new THREE.InstancedMesh(new THREE.CylinderGeometry(.2, .2, .42, 20), mat({ color: '#fff', roughness: .45 }), COL * ROW), tc = new THREE.InstancedMesh(new THREE.CylinderGeometry(.212, .212, .09, 20), brass, COL * ROW); for (const m of [tb, tc]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; stage.scene.add(m); }
+{ const r = rnd(8), pal = ['#f7f4ee', '#efebe2', '#e6e1d6', '#f7f4ee', '#c9c2b4'].map(c => new THREE.Color(c)); for (let i = 0; i < COL * ROW; i++) tb.setColorAt(i, pal[Math.floor(r() * 5)]); }
+/* coins */
+const coinT = canvasTex(256, 256, c => { c.fillStyle = '#cf9f52'; c.fillRect(0, 0, 256, 256); c.strokeStyle = '#a87a35'; c.lineWidth = 10; c.beginPath(); c.arc(128, 128, 104, 0, 7); c.stroke(); write(c, '₹1', 128, 128, 84, '#4a3512'); });
+const CX = 60, coins = Array.from({ length: 12 }, (_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .13, 64), [mat({ color: '#b8863b', metalness: .6, roughness: .3 }), mat({ map: coinT, metalness: .35, roughness: .4 }), mat({ map: coinT, metalness: .35, roughness: .4 })]); const h = add(new THREE.Group()); m.castShadow = true; m.rotation.x = Math.PI / 2; m.rotation.y = Math.PI / 2; h.add(m); h.home = [CX + (i % 3 - 1) * 1.42, .72 + Math.floor(i / 3) * 1.36, 0]; return h; });
+
+const tl = gsap.timeline({ paused: true }), cam = OM.space(stage.camera, { fov: 30 });
+[['jar', 0], ['pour', b(2)], ['growth', b(4)], ['shops', b(6)], ['margin', b(8)], ['end', b(10)]].forEach(([n, t]) => tl.addLabel('scene:' + n, t));
+const go = (at, d, pose, ease = 'expo.inOut') => cam.to(tl, at, { ...pose, duration: d, ease });
+cam.set({ target: [-JX, 2.9, 0], distance: 11, yaw: -46, pitch: 5 });
+go(0, 2, { target: [-JX, 2.75, 0], distance: 17, yaw: -10, pitch: 6 }, 'expo.out'); go(2, b(2) - 2.3, { yaw: 4, distance: 16.4 }, 'sine.inOut');
+go(b(2) - .3, 1.3, { target: [JX, 2.75, 0], distance: 16.6, yaw: 16, pitch: 12 }); go(b(2) + 1, b(4) - b(2) - 1.3, { yaw: 2, pitch: 5, distance: 16 }, 'sine.inOut');
+go(b(4) - .3, 1.2, { target: [JX, 3.34, 0], distance: 9.6, yaw: -10, pitch: 3 }); go(b(4) + .9, b(6) - b(4) - 1.3, { distance: 9, yaw: 6 }, 'sine.inOut');
+go(b(6) - .4, 1.9, { target: [.6, 0, -35], distance: 90, yaw: -14, pitch: 48 }); go(b(6) + 1.5, b(8) - b(6) - 1.51, { yaw: 0, distance: 84, pitch: 46 }, 'sine.inOut');
+const CUT = b(8) + 1 / 60, CUT2 = b(10) + 1 / 60;
+go(CUT, .001, { target: [CX, 2.75, 0], distance: 31, yaw: -30, pitch: 9 }, 'none'); go(CUT + .002, 1.3, { distance: 27.5, yaw: -8, pitch: 4 }, 'expo.out'); go(CUT + 1.31, b(10) - CUT - 1.32, { yaw: 8, distance: 26.5 }, 'sine.inOut');
+go(CUT2, .001, { target: [0, 3.7, 0], distance: 33, yaw: 24, pitch: 9 }, 'none'); go(CUT2 + .002, 1.6, { distance: 28.5, yaw: 5, pitch: 5 }, 'expo.out'); go(CUT2 + 1.61, D - CUT2 - 1.62, { yaw: -5, distance: 27.5 }, 'sine.inOut');
+
+/* type */
+const T = (id, f) => { const g = el('g', { 'data-om-id': id }, svg); f(g); return g; };
+const big = (g, s, cap, fill, y = 0, w) => type(g, s, w ? { w, fill } : { cap, fill }).setAttribute('transform', `translate(0 ${y})`);
+const t1 = T('before', g => { big(g, '₹' + V.from + ' crore', 0, V.dark, 0, 560); big(g, 'sales in ' + V.fromYear, 34, V.dark, 95); });
+const t2 = T('after', g => { big(g, '₹' + V.to + ' crore', 0, V.dark, 0, 580); big(g, 'sales in ' + V.toYear, 34, V.dark, 95); });
+const t3 = T('growth', g => big(g, '+' + pct + '%', 0, V.dark, 0, 580));
+const t4 = T('shops', g => { big(g, '1,200', 0, V.dark, 0, 470); big(g, 'new shops', 48, V.dark, 130); }), t4b = T('shops-key', g => big(g, '1 tin = 1 shop', 32, V.dark));
+const t5 = T('margin', g => big(g, 'Of every ₹100 sold', 44, V.dark)), m12 = T('m12', g => { big(g, '₹12 left', 100, '#96692a'); big(g, 'operating profit, ' + V.fromYear, 32, V.dark, 105); }), m10 = T('m10', g => { big(g, '₹10 left', 100, '#96692a'); big(g, 'operating profit, ' + V.toYear, 32, V.dark, 105); });
+const t6 = T('verdict1', g => big(g, 'Sales up ' + pct + '%', 0, V.dark, 0, 580)), t7 = T('verdict2', g => big(g, 'Margin 12% to 10%', 0, '#96692a', 0, 580)), src = T('source', g => type(g, 'Source: annual reports ' + V.fromYear + ' and ' + V.toYear, { cap: 23, fill: '#6b665c', weight: '500' }));
+const tag = T('label', g => { el('rect', { x: -300, y: -30, width: 600, height: 60, rx: 30, fill: V.back, opacity: .94 }, g); type(g, 'Fictional company · demo numbers', { cap: 23, fill: '#6b665c', weight: '500' }); });
+OM.sfx('thud', 0, { gain: .5 }); OM.sfx('whoosh', b(2) - .2); OM.sfx('thud', b(3.5)); OM.sfx('whoosh', b(4) - .2); OM.sfx('thud', b(4.5)); OM.sfx('whoosh', b(6)); OM.sfx('thud', b(6.5)); OM.sfx('thud', b(8)); OM.sfx('pop', b(9)); OM.sfx('pop', b(9) + .25); OM.sfx('thud', b(10)); OM.sfx('thud', b(10.5));
+
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(), F0 = b(2) + .55, F1 = b(3.5);
+const IN = (g, t, a, z, x, y, dx = 0) => { const i = k(t, a, .55), o = k(t, z - .28, .28, 'in'); put(g, { x: x + dx * (1 - i), y: y + 60 * (1 - i) - 80 * o, s: mix(.86, 1, i), o: t < a || t >= z ? 0 : Math.min(1, seg(t, a, .12)) * (1 - o) }); };
+OM3.film(stage, tl, D, cam, t => {
+  const fill = t < F0 ? 0 : clamp((t - F0) / (F1 - F0)), h = H100 * (fill < 1 ? fill : 1); jB.set(h);
+  const pour = t > F0 - .25 && t < F1 + .05, ytop = 8, ybot = BASE + h + .1; flow.visible = pour; if (pour) { const y1 = Math.max(ybot, ytop - Math.max(0, t - F0 + .25) * 24), y0 = t > F1 - .12 ? mix(ytop, ybot, seg(t, F1 - .12, .17)) : ytop; flow.scale.y = Math.max(.01, y0 - y1); flow.position.set(JX, (y0 + y1) / 2, 0); }
+  grains.visible = t > F0 - .2 && t < F1 + .3; if (grains.visible) for (let i = 0; i < N; i++) { const [a, c, d, e] = gp[i], u = ((t * 1.9 + a) % 1); const splash = i % 3 === 0, r = splash ? .05 + u * (.75 * d) : .05 + .06 * d, y = splash ? ybot + u * 1.0 * e - 1.35 * u * u : mix(ytop, ybot, u * u), on = (splash ? t < F1 : t < F1 - .05) ? 1 : 0; M.compose(P3.set(JX + Math.cos(c) * r, Math.max(y, ybot - .05), Math.sin(c) * r), Q.identity(), S3.setScalar(on * (splash ? 1 - u * .5 : 1))); grains.setMatrixAt(i, M); } grains.instanceMatrix.needsUpdate = true;
+  jA.lid.position.y = 4.2; const l = k(t, F1 + .1, .45, 'in'); jB.lid.position.set(0, mix(9, 4.2, l), 0); jB.lid.rotation.y = (1 - k(t, F1 + .5, .5)) * 1.4;
+  const rg = k(t, b(4) + .15, .6, 'io'); ring.visible = t >= b(4) && t < b(6) + .9; ring.position.x = mix(-JX, JX, rg); ring.scale.setScalar(1 + .03 * Math.sin(t * 6));
+  const far = t >= b(6) - .1 && t < b(8) + .05; tb.visible = tc.visible = far; if (far) { for (let i = 0; i < COL * ROW; i++) { const c = i % COL, r = Math.floor(i / COL), x = (c - 14.5) * .62, z = -22 - r * .62, a = b(6) - .05 + (r / ROW) * .95 + Math.abs(c - 14.5) * .012, e = Math.max(0, k(t, a, .5, 'back')), w = .12 * Math.max(0, Math.sin((t - b(6)) * 6.7 - r * .32)) * seg(t, b(6.8), .3); M.compose(P3.set(x, .21 * e + w, z), Q.identity(), S3.setScalar(Math.max(e, 1e-4))); tb.setMatrixAt(i, M); M.compose(P3.set(x, .46 * e + w, z), Q.identity(), S3.setScalar(Math.max(e, 1e-4))); tc.setMatrixAt(i, M); } tb.instanceMatrix.needsUpdate = tc.instanceMatrix.needsUpdate = true; }
+  coins.forEach((c, i) => { const [x, y, z] = c.home, a = b(8) + i * .055, e = k(t, a, .55), out = b(9) + (i - 10) * .234, u = i >= 10 ? Math.max(0, t - out) : 0; c.visible = t >= a && t < b(10) + .05; c.position.set(x + u * (i === 10 ? 1.4 : 3.4), y + 7 * (1 - e) + 5 * u - 11 * u * u, z + u * 3.4); c.rotation.set(u * 7, (1 - e) * 9 + Math.sin(t * 1.5 + i) * .14, 0); });
+  IN(t1, t, .7, b(2) - .2, 540, 300); IN(t2, t, F1 + .2, b(4) - .15, 540, 300);
+  IN(t3, t, b(4.5), b(6) - .2, 540, 330);  IN(t4, t, b(6.5), b(8), 540, 290); IN(t4b, t, b(7), b(8), 540, 1620);
+  IN(t5, t, b(8) + .8, b(10), 540, 330); const sw = b(9) + .3; IN(m12, t, b(8.4), sw + .01, 540, 1530); IN(m10, t, sw, b(10), 540, 1530);
+  IN(t6, t, b(10) + .15, D + 9, 540, 330); IN(t7, t, b(10.5), D + 9, 540, 440); IN(src, t, b(11), D + 9, 540, 1735); put(tag, { x: 540, y: 1812 });
+});
+window.__timelines['film'] = tl;
+</script></body></html>
